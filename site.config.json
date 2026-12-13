@@ -1,0 +1,67 @@
+{
+  "siteName": "PalaScout",
+  "tagline": "Real Padel Racket & Shoe Prices Across Trusted Padel Shops",
+  "siteUrl": "https://palascout.com",
+  "launchMonthYear": "December 2026",
+  "year": 2026,
+  "defaultCurrency": "USD",
+  "visitorCurrencies": ["USD", "EUR", "GBP", "CAD", "AUD"],
+  "historyFloorDate": "2026-12-14",
+  "historyMaxInactiveDays": 120,
+  "minDaysFor30dLow": 7,
+  "collectionMinTotal": 6,
+  "collectionMinCompared": 3,
+  "brandMinTotal": 6,
+  "brandMinCompared": 3,
+  "indexNowKey": "7c3e9a14b8f20d65e1a49c82f507bd3e",
+  "contactEmail": "sunspineia@gmail.com",
+  "impactVerification": "",
+  "cfAnalyticsToken": "",
+  "categories": [
+    {
+      "id": "power-rackets",
+      "name": "Power Padel Rackets",
+      "shortName": "Power",
+      "shortTag": "Diamond & Head-Heavy",
+      "minPriceUsd": 48,
+      "description": "Diamond and head-heavy attack padel rackets compared across trusted padel shops.",
+      "heroNote": "Explosive smash leverage on Bullpadel Vertex 04 and Hack 04, Adidas Metalbone and Metalbone HRD+, Babolat Technical Viper and Juan Lebron editions, NOX AT10 Genius Attack 18K and 12K, HEAD Coello Pro and Extreme Pro, and Siux Fenix Pro."
+    },
+    {
+      "id": "hybrid-rackets",
+      "name": "Hybrid Padel Rackets",
+      "shortName": "Hybrid",
+      "shortTag": "Teardrop All-Round",
+      "minPriceUsd": 48,
+      "description": "Teardrop and medium-balance all-round padel rackets balancing net punch with defensive agility.",
+      "heroNote": "Compare tournament all-rounders including NOX AT10 Genius 18K Alum and 12K, Siux Electra ST4 Pro and Diablo Revolution, HEAD Speed Pro, Babolat Air Viper and Air Veron, Bullpadel Neuron and Vertex Hybrid, Oxdog Hyper Pro, and Wilson Defy and Blade."
+    },
+    {
+      "id": "control-rackets",
+      "name": "Control Padel Rackets",
+      "shortName": "Control",
+      "shortTag": "Round & Wide Sweet Spot",
+      "minPriceUsd": 45,
+      "description": "Round, low-balance control padel rackets engineered for a centered sweet spot and pinpoint lobs.",
+      "heroNote": "Wide sweet-spot control frames including NOX ML10 Pro Cup and Equation, Adidas Cross It and Metalbone Ctrl, Babolat Counter Viper and Counter Veron, Bullpadel Vertex Ctrl and Hack Ctrl, StarVie Metheora and Kenta, and HEAD Radical and Gravity."
+    },
+    {
+      "id": "light-rackets",
+      "name": "Light & Junior Rackets",
+      "shortName": "Light & Junior",
+      "shortTag": "Under 355g, Women & JR",
+      "minPriceUsd": 30,
+      "description": "Lightweight adult padel rackets under 355g for fast wrist defense and elbow comfort alongside dedicated Junior frames.",
+      "heroNote": "Compare sub-355g adult models like Bullpadel Flow, Elite W, and Vertex W, HEAD Extreme Motion, Speed Motion, and Zephyr, Adidas Cross It Light, Babolat Dyna Spirit, and Wilson Bela LT alongside scaled Junior rackets."
+    },
+    {
+      "id": "padel-shoes",
+      "name": "Padel Shoes",
+      "shortName": "Padel Shoes",
+      "shortTag": "Clay, Mondo & Vibram",
+      "minPriceUsd": 38,
+      "description": "Dedicated court padel shoes tracked by exact EU, US, and UK shoe size across clay herringbone, Mondo turf, and Vibram outsoles.",
+      "heroNote": "Compare Babolat Jet Premura 2 and Movea, ASICS Gel-Resolution, Solution Speed, and Sonicsmash Padel, Bullpadel Hack Vibram, Vertex Vibram, and Next Pro, NOX AT10 Lux and ML10 Hexa, Joma Slam, HEAD Motion Pro Padel, Adidas Crazyquick Padel, and Wilson Bela Tour."
+    }
+  ]
+}

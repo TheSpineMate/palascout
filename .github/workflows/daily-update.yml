@@ -1,0 +1,185 @@
+name: Daily Price Update & Deploy
+
+on:
+  schedule:
+    # Two staggered off-hour UTC schedules + external Cloudflare Worker dispatch
+    - cron: '29 4 * * *'
+    - cron: '29 16 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: palascout-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      date: ${{ steps.summary.outputs.date }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore cached catalog on push
+        if: github.event_name == 'push'
+        id: restore-catalog
+        uses: actions/cache/restore@v4
+        with:
+          path: data/catalog.json
+          key: catalog-v2-${{ github.sha }}
+          restore-keys: |
+            catalog-v2-
+
+      - name: Determine pipeline mode (build vs fetch)
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            if node --input-type=module -e "import fs from 'node:fs'; const c=JSON.parse(fs.readFileSync('data/catalog.json','utf8')); process.exit((c&&Array.isArray(c.products)&&c.products.length>=800)?0:1)" 2>/dev/null; then
+              echo "mode=build" >> "$GITHUB_OUTPUT"
+              echo "::notice::Push event with cached catalog-v2 hit -> fast build mode (0 store requests)."
+            else
+              echo "mode=fetch" >> "$GITHUB_OUTPUT"
+              echo "::notice::Push event without cached catalog-v2 -> initial fetch mode."
+            fi
+          else
+            echo "mode=fetch" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore 72h store backup cache
+        if: steps.mode.outputs.mode == 'fetch'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/stores
+          key: stores-cache-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            stores-cache-v1-
+
+      - name: Fetch live store prices & ECB rates
+        if: steps.mode.outputs.mode == 'fetch'
+        run: node scripts/fetch-prices.mjs
+
+      - name: Save 72h store backup cache
+        if: steps.mode.outputs.mode == 'fetch'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/stores
+          key: stores-cache-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Build static site
+        run: node scripts/build.mjs
+
+      - name: Write collection summary
+        id: summary
+        run: node scripts/health-summary.mjs --summary
+
+      - name: Save healthy catalog to Actions cache
+        if: >-
+          steps.mode.outputs.mode == 'fetch' &&
+          fromJSON(steps.summary.outputs.problems || '99') < 4 &&
+          steps.summary.outputs.zero_without_copy == '' &&
+          fromJSON(steps.summary.outputs.products || '0') >= 800
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: data/catalog.json
+          key: catalog-v2-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Commit updated data & history
+        run: |
+          git config user.name "PalaScout Bot"
+          git config user.email "bot@palascout.com"
+          if [ "${{ steps.mode.outputs.mode }}" = "fetch" ]; then
+            git add data/rates.json data/price-history.json data/store-status.json data/store-overlap-report.json data/lastmod.json
+          else
+            git add data/lastmod.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): automated price refresh $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Upload IndexNow changed URLs payload
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-payload
+          path: .cache/indexnow-changed.json
+          if-no-files-found: ignore
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download IndexNow changed URLs payload
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: indexnow-payload
+          path: .cache
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Notify Bing / IndexNow of changed URLs
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+
+  check:
+    needs: [update, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main (post-deploy)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore cached catalog for live variant spot-check
+        uses: actions/cache/restore@v4
+        with:
+          path: data/catalog.json
+          key: catalog-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            catalog-v2-
+
+      - name: Run non-blocking daily health & live multi-currency check
+        run: node scripts/health-summary.mjs --check --mode "${{ needs.update.outputs.mode || 'fetch' }}" --expected-date "${{ needs.update.outputs.date }}" --verify-live "https://palascout.com"

@@ -1,0 +1,11 @@
+dist/
+.cache/
+node_modules/
+data/catalog.json
+data/merge-audit.json
+notes/
+SUIVI.md
+AFFILIATION.md
+.DS_Store
+Thumbs.db
+*.log

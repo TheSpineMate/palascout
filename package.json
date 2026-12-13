@@ -1,0 +1,22 @@
+{
+  "name": "palascout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent price comparison generator for Padel Rackets & Padel Shoes (zero dependencies)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-prices.mjs",
+    "rebuild": "node scripts/fetch-prices.mjs --from-cache",
+    "build": "node scripts/build.mjs",
+    "update": "node scripts/fetch-prices.mjs && node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "health": "node scripts/health-summary.mjs --summary",
+    "check": "node scripts/health-summary.mjs --check",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:all": "node scripts/indexnow.mjs --all",
+    "test": "node scripts/test-pipeline.mjs"
+  }
+}
