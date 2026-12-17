@@ -6,7 +6,7 @@
   "year": 2026,
   "defaultCurrency": "USD",
   "visitorCurrencies": ["USD", "EUR", "GBP", "CAD", "AUD"],
-  "historyFloorDate": "2026-12-14",
+  "historyFloorDate": "2026-12-17",
   "historyMaxInactiveDays": 120,
   "minDaysFor30dLow": 7,
   "collectionMinTotal": 6,

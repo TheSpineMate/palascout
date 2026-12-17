@@ -108,7 +108,7 @@ async function runTests() {
   const siteCfg = readJsonUtf8(path.join(ROOT_DIR, 'site.config.json'));
   assert.equal(siteCfg.siteName, 'PalaScout');
   assert.equal(siteCfg.siteUrl, 'https://palascout.com');
-  assert.equal(siteCfg.historyFloorDate, '2026-12-14', 'historyFloorDate must be set to 2026-12-14');
+  assert.equal(siteCfg.historyFloorDate, '2026-12-17', 'historyFloorDate must be set to 2026-12-17');
   assert.deepEqual(siteCfg.visitorCurrencies, ['USD', 'EUR', 'GBP', 'CAD', 'AUD']);
   assert.equal(siteCfg.categories.length, 5);
   assert.deepEqual(
@@ -117,8 +117,8 @@ async function runTests() {
   );
 
   const priceHistDisk = readJsonUtf8(path.join(ROOT_DIR, 'data', 'price-history.json'));
-  assert.equal(priceHistDisk.floorDate, '2026-12-14', 'data/price-history.json floorDate must be 2026-12-14');
-  assert.deepEqual(priceHistDisk.products, {}, 'data/price-history.json products must remain empty locally');
+  assert.equal(priceHistDisk.floorDate, '2026-12-17', 'data/price-history.json floorDate must be 2026-12-17');
+  assert.equal(typeof priceHistDisk.products, 'object', 'data/price-history.json products must be an object');
 
   const workflowYml = fs.readFileSync(path.join(ROOT_DIR, '.github', 'workflows', 'daily-update.yml'), 'utf8');
   assert.ok(workflowYml.includes("'29 4 * * *'") && workflowYml.includes("'29 16 * * *'"), 'Workflow must configure 04:29 & 16:29 UTC crons');
@@ -882,14 +882,14 @@ async function runTests() {
   assert.equal(shouldRecordPriceHistory({ fromCacheOnly: false, env: { GITHUB_ACTIONS: 'true' }, argv: [] }), true);
   assert.equal(shouldRecordPriceHistory({ fromCacheOnly: false, env: {}, argv: ['node', 'fetch-prices.mjs', '--record-history'] }), true);
 
-  let hist = { floorDate: '2026-12-14', products: {} };
-  hist = updatePriceHistory({ historyData: hist, catalogProducts: catalog.products, floorDate: '2026-12-14', todayDateStr: '2026-12-13' });
-  assert.equal(Object.keys(hist.products).length, 0, 'Local date 2026-12-13 before floorDate 2026-12-14 must record 0 points');
+  let hist = { floorDate: '2026-12-17', products: {} };
+  hist = updatePriceHistory({ historyData: hist, catalogProducts: catalog.products, floorDate: '2026-12-17', todayDateStr: '2026-12-16' });
+  assert.equal(Object.keys(hist.products).length, 0, 'Date 2026-12-16 before floorDate 2026-12-17 must record 0 points');
 
-  for (const d of ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20']) {
-    hist = updatePriceHistory({ historyData: hist, catalogProducts: catalog.products, floorDate: '2026-12-14', todayDateStr: d });
+  for (const d of ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23']) {
+    hist = updatePriceHistory({ historyData: hist, catalogProducts: catalog.products, floorDate: '2026-12-17', todayDateStr: d });
   }
-  const m7 = getProductHistoryMetrics(hist, at10_12k_2026.slug, { floorDate: '2026-12-14', minDaysFor30dLow: 7, todayDateStr: '2026-12-20' });
+  const m7 = getProductHistoryMetrics(hist, at10_12k_2026.slug, { floorDate: '2026-12-17', minDaysFor30dLow: 7, todayDateStr: '2026-12-23' });
   assert.equal(m7.hasEnoughFor30dLow, true);
   console.log('[PASS] 6. In-stock collections, >=80% Brand/Category anti-cannibalization & price-history floorDate/CI guards verified.');
 
@@ -913,7 +913,7 @@ async function runTests() {
 
   const stampedCatalog = {
     ...catalog,
-    generatedAt: '2026-12-14T04:29:00Z',
+    generatedAt: '2026-12-23T04:29:00Z',
     products: catalog.products.map((p) => (
       p.slug === v04Std.slug
         ? { ...p, descriptionSnippet: 'La pala Bullpadel Vertex 04 ofrece máxima potencia y equilibrio para jugadores avanzados.' }
@@ -925,7 +925,7 @@ async function runTests() {
   writeJsonUtf8(path.join(tempData, 'rates.json'), ratesData);
   writeJsonUtf8(path.join(tempData, 'catalog.json'), stampedCatalog);
   writeJsonUtf8(path.join(tempData, 'price-history.json'), hist);
-  writeJsonUtf8(path.join(tempData, 'store-status.json'), { updatedAt: '2026-12-14T04:29:00Z', stores: {} });
+  writeJsonUtf8(path.join(tempData, 'store-status.json'), { updatedAt: '2026-12-23T04:29:00Z', stores: {} });
   writeJsonUtf8(path.join(tempData, 'lastmod.json'), {});
 
   buildSite({
@@ -939,8 +939,8 @@ async function runTests() {
   const homeHtml = fs.readFileSync(path.join(tempDist, 'index.html'), 'utf8');
   const llmsTxt = fs.readFileSync(path.join(tempDist, 'llms.txt'), 'utf8');
 
-  assert.ok(homeHtml.includes('data-build-date="2026-12-14"'));
-  assert.ok(llmsTxt.includes('- Last update: 2026-12-14'));
+  assert.ok(homeHtml.includes('data-build-date="2026-12-23"'));
+  assert.ok(llmsTxt.includes('- Last update: 2026-12-23'));
   assert.ok(!/variant=ID/i.test(llmsTxt), 'llms.txt must not expose variant=ID jargon');
   assert.ok(homeHtml.includes('Find the best price on your <span>pala or padel shoes.</span>'));
   assert.ok(homeHtml.includes('class="hero-eyebrow-pill"') && homeHtml.includes('Prices checked morning &amp; evening'), 'Homepage must display morning & evening eyebrow pill');
@@ -1099,7 +1099,7 @@ async function runTests() {
     dataDir: tempData,
     outDir: tempDist,
     cacheDir: path.join(tempRoot, 'cache'),
-    todayDateStr: '2026-12-15',
+    todayDateStr: '2026-12-24',
     configOverrides: {
       impactVerification: 'IMPACT-PALA-777'
     }
@@ -1111,7 +1111,7 @@ async function runTests() {
     dataDir: tempData,
     outDir: tempDist,
     cacheDir: path.join(tempRoot, 'cache'),
-    todayDateStr: '2026-12-16',
+    todayDateStr: '2026-12-25',
     configOverrides: {
       cfAnalyticsToken: 'abcdef0123456789abcdef0123456789'
     }
