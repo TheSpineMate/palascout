@@ -1113,10 +1113,10 @@ async function runTests() {
     cacheDir: path.join(tempRoot, 'cache'),
     todayDateStr: '2026-12-25',
     configOverrides: {
-      cfAnalyticsToken: 'abcdef0123456789abcdef0123456789'
+      cfAnalyticsToken: siteCfg.cfAnalyticsToken ? '' : 'abcdef0123456789abcdef0123456789'
     }
   });
-  assert.equal(buildStats3.changedUrlCount, 1, 'Enabling cfAnalyticsToken must update ONLY /privacy/ in lastmod.json');
+  assert.equal(buildStats3.changedUrlCount, 1, 'Toggling cfAnalyticsToken must update ONLY /privacy/ in lastmod.json');
 
   // 8. Verify 6-Store Multi-Currency Live Variant Spot-Check (`health-summary.mjs`)
   const mockStatusData = {
