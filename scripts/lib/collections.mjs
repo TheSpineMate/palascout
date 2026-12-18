@@ -329,5 +329,29 @@ export function buildCollections(catalogProducts, config) {
     });
   }
 
+  const jaccard = (a, b) => {
+    let inter = 0;
+    for (const x of a) if (b.has(x)) inter++;
+    const union = a.size + b.size - inter;
+    return union === 0 ? 0 : inter / union;
+  };
+  const catInStockSets = new Map();
+  for (const cat of categories) {
+    catInStockSets.set(cat.id, new Set(catalogProducts.filter((p) => p.category === cat.id && p.inStock).map((p) => p.slug)));
+  }
+  const acceptedByCat = new Map();
+  for (const col of evaluated) {
+    if (!col.isIndexable) continue;
+    const colSet = new Set(col.products.map((p) => p.slug));
+    const catSet = catInStockSets.get(col.category) || new Set();
+    const sibs = acceptedByCat.get(col.category) || [];
+    if ((catSet.size >= 12 && jaccard(colSet, catSet) >= 0.9) || sibs.some((s) => jaccard(colSet, s) >= 0.9)) {
+      col.isIndexable = false;
+    } else {
+      sibs.push(colSet);
+      acceptedByCat.set(col.category, sibs);
+    }
+  }
+
   return evaluated;
 }

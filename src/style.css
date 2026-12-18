@@ -53,6 +53,15 @@ h1,h2,.stat-value,.best-price-amount,.brand-logo{letter-spacing:-0.03em}
 .hero-stats-strip{position:relative;z-index:1;max-width:680px;margin:20px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--bd);border-radius:var(--r-card);padding:12px 16px;box-shadow:0 8px 24px rgba(18,19,36,.05)}
 .hero-stat-item{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 4px;border-radius:var(--r10);transition:background-color var(--ease)}
 .hero-stat-link:hover{background:var(--bg-subtle)}
+.brand-marquee{background:var(--bg-subtle);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 50s linear infinite}
+.brand-marquee:hover .marquee-track,.brand-marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-row{display:flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap}
+.brand-marquee a{display:inline-flex;align-items:center;min-height:46px;color:var(--ink2);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;transition:color var(--ease)}
+.brand-marquee a:hover{color:var(--ink)}
+.marquee-dot{width:5px;height:5px;border-radius:50%;background:var(--bd2);flex-shrink:0}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 .hero-stat-link:hover .stat-value{color:var(--brand)}
 .hero-stats-strip .stat-value{font-size:1.28rem;line-height:1.15}
 .hero-stat-item span{font-size:.78rem;font-weight:600;color:var(--ink2)}
@@ -63,7 +72,7 @@ h1,h2,.stat-value,.best-price-amount,.brand-logo{letter-spacing:-0.03em}
 .sp-pill-field select{cursor:pointer}
 .sp-pill-btn{min-height:46px;padding:0 26px;border-radius:var(--r-pill);background:var(--brand);color:#fff;border:none;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color var(--ease)}
 .sp-pill-btn:hover,.btn-open-tape:hover{background:var(--brand-hover)}
-.zones-section{padding:10px 0 64px}
+.zones-section{padding:22px 0 58px}
 .zones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .zone-tile{background:var(--surface);border:1.5px solid var(--bd);border-radius:var(--r-card);padding:20px 22px;display:flex;align-items:center;gap:16px;text-align:left;transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease)}
 .zone-tile:hover,.cat-card:hover,.product-card:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:var(--sh2)}

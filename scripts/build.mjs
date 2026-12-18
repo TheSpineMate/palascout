@@ -322,6 +322,37 @@ function renderProductCard(p, { priority = false, activeSpecKey = null, affiliat
     }
   }
 
+  let zoneSpecsAttr = '';
+  const specKeys = Object.keys(compactSpecMap);
+  if ((p.inStockZones || []).length > 1 && specKeys.length > 0) {
+    const zSpecMap = {};
+    for (const z of p.inStockZones) {
+      const zOffs = (p.offers || []).filter((o) => o.inStock && o.zone === z);
+      const zm = {};
+      for (const sk of specKeys) {
+        const ci = sk.indexOf(':');
+        const k = ci > 0 ? sk.slice(0, ci) : '';
+        const val = ci > 0 ? sk.slice(ci + 1) : sk;
+        const dim = k === 'color' ? 1 : 0;
+        let bh = null;
+        const stS = new Set();
+        const mgS = new Set();
+        for (const o of zOffs) {
+          const hits = (o.variants || []).filter((vt) => vt[dim] === val);
+          if (!hits.length) continue;
+          stS.add(o.storeId);
+          mgS.add(o.merchantGroup || o.storeId);
+          for (const vt of hits) {
+            if (!bh || vt[4] < bh.usd) bh = { usd: vt[4], nat: vt[3], cur: o.currency };
+          }
+        }
+        if (bh) zm[sk] = [bh.usd, bh.nat, bh.cur, stS.size, mgS.size >= 2 ? 1 : 0];
+      }
+      zSpecMap[z] = zm;
+    }
+    zoneSpecsAttr = `\n      data-zone-specs="${escapeHtml(JSON.stringify(zSpecMap))}"`;
+  }
+
   const primaryInStockOffer = p.inStock ? p.offers?.find((o) => o.inStock) : null;
   const defAmount = p.inStockStoreCount === 1 && p.bestOffer ? p.bestOffer.priceNative : p.minPriceUsd;
   const defCur = p.inStockStoreCount === 1 && p.bestOffer ? p.bestOffer.currency : 'USD';
@@ -377,7 +408,7 @@ function renderProductCard(p, { priority = false, activeSpecKey = null, affiliat
       data-shape="${escapeHtml(shapeKey)}"
       data-zones="${escapeHtml((p.inStockZones || []).join(','))}"
       data-zone-offers="${escapeHtml(JSON.stringify(compactZoneMap))}"
-      data-spec-offers="${escapeHtml(JSON.stringify(compactSpecMap))}"
+      data-spec-offers="${escapeHtml(JSON.stringify(compactSpecMap))}"${zoneSpecsAttr}
       data-compared="${curCompared}"
       data-price-usd="${curUsd}"
       data-stores="${curStores}"
@@ -909,6 +940,27 @@ export function buildSite(options = {}) {
 
   const totalPricesChecked = catalog?.stats?.totalOffers || products.reduce((acc, p) => acc + (Array.isArray(p.offers) ? p.offers.length : 0), 0);
   const totalBrandsCount = brandPages.length;
+  const marqueeBrands = brandPages.slice(0, 18);
+  const renderMarqueeRow = (hidden) => `<div class="marquee-row"${hidden ? ' aria-hidden="true"' : ''}>${marqueeBrands.map((b) => `<a href="/brands/${escapeHtml(b.slug)}/"${hidden ? ' tabindex="-1"' : ''}>${escapeHtml(b.name)}</a><span class="marquee-dot" aria-hidden="true"></span>`).join('')}</div>`;
+  const brandMarqueeHtml = marqueeBrands.length > 0
+    ? `\n    <section class="brand-marquee" aria-label="Brands we compare"><div class="marquee-track">${renderMarqueeRow(false)}${renderMarqueeRow(true)}</div></section>`
+    : '';
+  const popularHomeCols = collections
+    .filter((c) => c.isIndexable && !c.slug.startsWith('under-'))
+    .sort((a, b) => b.comparedCount - a.comparedCount)
+    .slice(0, 12);
+  const popularColsHtml = popularHomeCols.length > 0 ? `
+    <section class="home-guides-section" style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <h2>Popular Padel Comparisons</h2>
+          <a href="/brands/" class="section-link">All ${brandPages.length} brands →</a>
+        </div>
+        <div class="pill-row">
+          ${popularHomeCols.map((c) => `<a class="pill-link" href="${escapeHtml(c.path)}">${escapeHtml(c.h1Base)}</a>`).join('')}
+        </div>
+      </div>
+    </section>` : '';
 
   const homeBody = `
     <section class="home-hero">
@@ -954,7 +1006,7 @@ export function buildSite(options = {}) {
           </a>
         </div>
       </div>
-    </section>
+    </section>${brandMarqueeHtml}
 
     <section class="zones-section" aria-label="Browse categories">
       <div class="container">
@@ -1005,7 +1057,7 @@ export function buildSite(options = {}) {
         </div>
         <div class="cat-grid">${homeGuidesHtml}</div>
       </div>
-    </section>`;
+    </section>${popularColsHtml}`;
 
   const homeJsonLd = [
     {
@@ -1026,7 +1078,13 @@ export function buildSite(options = {}) {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: config.siteName,
-      url: `${config.siteUrl}/`
+      url: `${config.siteUrl}/`,
+      inLanguage: 'en',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${config.siteUrl}/deals/?q={search_term_string}`,
+        'query-input': 'required name=search_term_string'
+      }
     }
   ];
 
@@ -1347,10 +1405,19 @@ export function buildSite(options = {}) {
 
     const pJsonLd = [renderBreadcrumbJsonLd(config.siteUrl, crumbs)];
     if (isIndexable) {
+      const liveOffersForLd = (p.offers || []).filter((o) => o.inStock).slice(0, 15).map((o) => ({
+        '@type': 'Offer',
+        price: Number(o.minPriceNative).toFixed(2),
+        priceCurrency: o.currency,
+        availability: 'https://schema.org/InStock',
+        url: applyStoreAffiliate(o.url, o.storeId, affiliatesMap),
+        seller: { '@type': 'Organization', name: o.storeName }
+      }));
       const prodLd = {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: p.title,
+        sku: p.slug,
         brand: { '@type': 'Brand', name: p.brand },
         category: parentCat.name,
         url: buildCanonicalUrl(config.siteUrl, pPath),
@@ -1360,7 +1427,8 @@ export function buildSite(options = {}) {
           lowPrice: p.minPriceUsd.toFixed(2),
           highPrice: p.maxPriceUsd.toFixed(2),
           offerCount: p.inStockStoreCount,
-          availability: 'https://schema.org/InStock'
+          availability: 'https://schema.org/InStock',
+          ...(liveOffersForLd.length > 0 ? { offers: liveOffersForLd } : {})
         }
       };
       if (p.image) prodLd.image = [p.image];
@@ -2064,7 +2132,17 @@ export function buildSite(options = {}) {
   // =========================================================================
   // 14. `robots.txt`, `llms.txt`, and `<indexNowKey>.txt`
   // =========================================================================
-  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${config.siteUrl.replace(/\/+$/, '')}/sitemap.xml\n`;
+  const robotsTxt = [
+    'User-agent: *', 'Allow: /', '',
+    'User-agent: Googlebot', 'Allow: /', '',
+    'User-agent: Bingbot', 'Allow: /', '',
+    'User-agent: OAI-SearchBot', 'Allow: /', '',
+    'User-agent: ChatGPT-User', 'Allow: /', '',
+    'User-agent: GPTBot', 'Allow: /', '',
+    'User-agent: PerplexityBot', 'Allow: /', '',
+    'User-agent: ClaudeBot', 'Allow: /', '',
+    `Sitemap: ${config.siteUrl.replace(/\/+$/, '')}/sitemap.xml`, ''
+  ].join('\n');
   writeUtf8(path.join(outDir, 'robots.txt'), robotsTxt);
 
   if (config.indexNowKey) {
@@ -2091,6 +2169,9 @@ export function buildSite(options = {}) {
     `- [Live Padel Deals](${config.siteUrl}/deals/): Models discounted below RRP or showing verified same-model price spreads across padel shops.`,
     `- [All Brands](${config.siteUrl}/brands/): Directory of ${brandPages.length} padel racket and shoe brands.`,
     `- [Tracked Stores](${config.siteUrl}/stores/): Full list of ${totalStoresCount} active stores, currencies, shipping zones, and live feed status.`,
+    '',
+    '## Top Brands Compared',
+    ...brandPages.filter((b) => b.isIndexable).slice(0, 18).map((b) => `- [${b.name}](${config.siteUrl}/brands/${b.slug}/): ${b.comparedCount} models compared across ${b.storeCount} stores, from $${b.minPriceUsd.toFixed(2)}`),
     '',
     '## Buying Guides',
     ...guides.map((g) => `- [${g.title}](${config.siteUrl}${g.path}): ${g.summary}`),
