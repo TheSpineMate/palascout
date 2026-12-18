@@ -1,6 +1,6 @@
 {
   "floorDate": "2026-12-17",
-  "updatedAt": "2026-12-18T04:50:01.625Z",
+  "updatedAt": "2026-12-18T10:45:30.743Z",
   "products": {
     "bullpadel-vertex-05-geo-2027-padel-racket": [
       {
@@ -159,7 +159,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 270.88
+        "p": 321.22
       }
     ],
     "adidas-metalbone-superlight-2027-padel-racket": [
@@ -419,7 +419,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 269.86
+        "p": 299.85
       }
     ],
     "bullpadel-wonder-2027-padel-racket": [
@@ -489,7 +489,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 241.36
+        "p": 247.8
       }
     ],
     "siux-electra-pro-2027-white-padel-racket": [
@@ -759,7 +759,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 219.47
+        "p": 294.45
       }
     ],
     "babolat-counter-viper-2-6-2026-padel-racket": [
@@ -929,7 +929,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 228.09
+        "p": 252.78
       }
     ],
     "head-speed-pro-x-2027-padel-racket": [
@@ -1089,7 +1089,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 199.12
+        "p": 257.06
       }
     ],
     "head-gravity-evo-2027-padel-racket": [
@@ -1239,7 +1239,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 169.13
+        "p": 170.25
       }
     ],
     "bullpadel-neuron-02-edge-comfort-2027-padel-racket": [
@@ -1249,7 +1249,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 208.81
+        "p": 256.97
       }
     ],
     "bullpadel-xplo-02-2027-padel-racket": [
@@ -1259,7 +1259,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 263.38
+        "p": 353.36
       }
     ],
     "adidas-arrow-hit-junior-2027-padel-racket": [
@@ -1869,7 +1869,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 202.44
+        "p": 204.38
       }
     ],
     "siux-obsidian-pro-2027-silver-padel-racket": [
@@ -1889,7 +1889,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 206.62
+        "p": 231.21
       }
     ],
     "siux-electra-elite-2027-padel-racket": [
@@ -2109,7 +2109,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 214.11
+        "p": 264.42
       }
     ],
     "wilson-hurakn-lite-womens-padel-shoes": [
@@ -2669,7 +2669,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 163.77
+        "p": 165.91
       }
     ],
     "wilson-defy-ls-v2-padel-racket": [
@@ -2689,7 +2689,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 148.78
+        "p": 149.85
       }
     ],
     "head-motion-pro-1-5-womens-padel-shoes": [
@@ -2789,7 +2789,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 115.05
+        "p": 115.03
       }
     ],
     "starvie-black-titan-2026-padel-racket": [
@@ -2869,7 +2869,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 58.8
+        "p": 68.97
       }
     ],
     "bullpadel-indiga-2026-womens-padel-shoes": [
@@ -2889,7 +2889,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 218.5
+        "p": 192.69
       }
     ],
     "siux-electra-pro-shadow-red-2026-padel-racket": [
@@ -3009,7 +3009,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 65.69
+        "p": 65.68
       }
     ],
     "siux-valkiria-pro-2026-padel-racket": [
@@ -3319,7 +3319,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 169.13
+        "p": 189.53
       }
     ],
     "nox-at10-genius-junior-2026-padel-racket": [
@@ -3399,7 +3399,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 144.49
+        "p": 117.77
       }
     ],
     "adidas-metalbone-carbon-control-2026-padel-racket": [
@@ -3519,7 +3519,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 195.9
+        "p": 198.05
       }
     ],
     "nox-nerbo-mens-padel-shoes": [
@@ -3689,7 +3689,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 58.8
+        "p": 68.97
       }
     ],
     "adidas-crazyquick-boost-2026-mens-padel-shoes": [
@@ -3829,7 +3829,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 148.88
+        "p": 140.21
       }
     ],
     "nox-ea10-ventus-attack-12k-xtrem-padel-racket": [
@@ -3989,7 +3989,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 89.19
+        "p": 89.17
       }
     ],
     "bullpadel-vertex-05-padel-racket": [
@@ -4329,7 +4329,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 270.93
+        "p": 364.12
       }
     ],
     "nox-x-hero-blue-2026-padel-racket": [
@@ -4359,7 +4359,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 209.06
+        "p": 209.01
       }
     ],
     "head-sprint-pro-4-0-womens-padel-shoes": [
@@ -4809,7 +4809,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 138.17
+        "p": 125.21
       }
     ],
     "adidas-adipower-legend-2026-seba-nerone-padel-racket": [
@@ -4909,7 +4909,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 237.73
+        "p": 289.2
       }
     ],
     "bullpadel-flow-legend-2027-padel-racket": [
@@ -4919,7 +4919,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 214.17
+        "p": 220.36
       }
     ],
     "bullpadel-pearl-2025-padel-racket": [
@@ -5219,7 +5219,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 115.91
+        "p": 115.95
       }
     ],
     "wilson-blade-v4-green-padel-racket": [
@@ -5609,7 +5609,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 197.31
+        "p": 197.26
       }
     ],
     "lok-carbon-hype-gen-2-padel-racket": [
@@ -5679,7 +5679,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 144.49
+        "p": 139.14
       }
     ],
     "asics-gel-challenger-15-l-e-mens-padel-shoes": [
@@ -6289,7 +6289,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 100.94
+        "p": 74.92
       }
     ],
     "babolat-movea-2-fiery-mens-padel-shoes": [
@@ -6389,7 +6389,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 85.67
+        "p": 85.65
       }
     ],
     "joma-slam-2026-womens-padel-shoes": [
@@ -6649,7 +6649,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 57.79
+        "p": 117.77
       }
     ],
     "adidas-arrow-hit-carbon-attk-2026-padel-racket": [
@@ -7149,7 +7149,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 227.02
+        "p": 228.09
       }
     ],
     "siux-ultra-pro-padel-racket": [
@@ -8449,7 +8449,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 109.17
+        "p": 109.15
       }
     ],
     "adidas-arrow-hit-carbon-control-padel-racket": [
@@ -8689,7 +8689,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 301.94
+        "p": 300.87
       }
     ],
     "siux-astra-hybrid-2026-padel-racket": [
@@ -9199,7 +9199,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 82.14
+        "p": 82.12
       }
     ],
     "adidas-adipower-multiweight-control-3-4-2025-padel-racket": [
@@ -9859,7 +9859,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 113.01
+        "p": 113.04
       }
     ],
     "head-one-ultralight-black-2025-padel-racket": [
@@ -9879,7 +9879,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 78.14
+        "p": 79.21
       }
     ],
     "head-vibe-2026-green-orange-padel-racket": [
@@ -9889,7 +9889,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 80.28
+        "p": 69.51
       }
     ],
     "lacoste-power-serve-mens-padel-shoes": [
@@ -10009,7 +10009,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 66.87
+        "p": 66.85
       }
     ],
     "babolat-counter-vertuo-2026-padel-racket": [
@@ -10389,7 +10389,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 129.44
+        "p": 129.49
       }
     ],
     "dunlop-cx-junior-2027-padel-racket": [
@@ -10449,7 +10449,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 250.58
+        "p": 250.53
       }
     ],
     "head-motion-pro-womens-padel-shoes": [
@@ -10549,7 +10549,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 344.29
+        "p": 267.67
       }
     ],
     "nox-at10-lux-2-dark-mens-padel-shoes": [
@@ -12259,7 +12259,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 105.64
+        "p": 105.62
       }
     ],
     "adidas-arrow-hit-2026-pro-edition-padel-racket": [
@@ -12605,7 +12605,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 129.14
+        "p": 129.12
       }
     ],
     "adidas-col-wc2026-padel-racket": [
@@ -13415,7 +13415,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 105.64
+        "p": 105.62
       }
     ],
     "adidas-england-wc-world-cup-2026-padel-racket": [
@@ -13535,7 +13535,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 105.64
+        "p": 105.62
       }
     ],
     "adidas-granite-2-0-pro-carbon-exclusiva-padelproshop-padel-racket": [
@@ -13991,7 +13991,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 105.64
+        "p": 105.62
       }
     ],
     "adidas-velix-padel-racket": [
@@ -17363,7 +17363,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 284.86
+        "p": 379.12
       }
     ],
     "bullpadel-hack-advanced-2027-padel-racket": [
@@ -17903,7 +17903,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 195.9
+        "p": 198.14
       }
     ],
     "bullpadel-ionic-mens-padel-shoes": [
@@ -17993,7 +17993,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 269.86
+        "p": 369.48
       }
     ],
     "bullpadel-neuron-02-edge-chingotto-x-orlinski-2026-individually-numbered-limited-edition-padel-racket": [
@@ -18233,7 +18233,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 367.33
+        "p": 368.4
       }
     ],
     "bullpadel-pearl-cloud-25-woman-padel-racket": [
@@ -18943,7 +18943,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 277.36
+        "p": 379.12
       }
     ],
     "bullpadel-vertex-05-geo-newgiza-padel-racket": [
@@ -19103,7 +19103,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 277.36
+        "p": 379.12
       }
     ],
     "bullpadel-vertex-05-tour-final-ltd-2026-padel-racket": [
@@ -19123,7 +19123,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 227.02
+        "p": 228.09
       }
     ],
     "bullpadel-vertex-05-woman-brea-2027-padel-racket": [
@@ -19443,7 +19443,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 207.74
+        "p": 284.86
       }
     ],
     "bullpadel-wonder-mens-padel-shoes": [
@@ -20813,7 +20813,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 60.81
+        "p": 60.83
       }
     ],
     "dunlop-fx-lite-padel-racket": [
@@ -20873,7 +20873,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 178.5
+        "p": 178.47
       }
     ],
     "dunlop-galactica-os-lite-2025-padel-racket": [
@@ -22343,7 +22343,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 227.02
+        "p": 228.09
       }
     ],
     "head-motion-pro-1-5-boa-bbdr-mens-padel-shoes": [
@@ -25933,7 +25933,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 85.63
+        "p": 69.57
       }
     ],
     "mizuno-break-shot-cc-2026-mens-padel-shoes": [
@@ -29739,7 +29739,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 232.56
+        "p": 232.51
       }
     ],
     "siux-diablo-pro-se-north-padel-racket": [
@@ -30129,7 +30129,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 227.02
+        "p": 228.09
       }
     ],
     "siux-fenix-pro-augsburger-black-2027-padel-racket": [
@@ -30419,7 +30419,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 158.52
+        "p": 158.49
       }
     ],
     "siux-pegasus-pro-2027-padel-racket": [
@@ -30649,7 +30649,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 209.06
+        "p": 209.01
       }
     ],
     "siux-ultra-pro-2024-padel-racket": [
@@ -31079,7 +31079,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 187.9
+        "p": 187.86
       }
     ],
     "starvie-astrum-pro-2025-padel-racket": [
@@ -31199,7 +31199,7 @@
       },
       {
         "d": "2026-12-18",
-        "p": 178.5
+        "p": 178.47
       }
     ],
     "starvie-kenta-soft-2025-padel-racket": [
@@ -34738,6 +34738,84 @@
       {
         "d": "2026-12-18",
         "p": 166.99
+      }
+    ],
+    "asics-gel-challenger-womens-padel-shoes": [
+      {
+        "d": "2026-12-18",
+        "p": 74.37
+      }
+    ],
+    "black-crown-gladius-2-0-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 214.17
+      }
+    ],
+    "black-crown-gladius-forze-2-0-full-surface-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 214.17
+      }
+    ],
+    "black-crown-gladius-velvet-2-0-full-surface-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 192.74
+      }
+    ],
+    "black-crown-special-zenith-full-surface-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 342.7
+      }
+    ],
+    "head-speed-junior-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 53.5
+      }
+    ],
+    "head-sprint-velcro-4-0-junior-whbk-2026-padel-shoes": [
+      {
+        "d": "2026-12-18",
+        "p": 38.51
+      }
+    ],
+    "nox-at10-genius-12k-alum-xtreme-2026-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 256.96
+      }
+    ],
+    "nox-at10-genius-12k-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 166.02
+      }
+    ],
+    "nox-at10-luxury-genius-12k-alum-xtreme-2026-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 246.34
+      }
+    ],
+    "nox-at10-luxury-genius-18k-alum-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 192.79
+      }
+    ],
+    "starvie-astrum-2024-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 107.11
+      }
+    ],
+    "starvie-nyra-padel-racket": [
+      {
+        "d": "2026-12-18",
+        "p": 100.92
       }
     ]
   }
