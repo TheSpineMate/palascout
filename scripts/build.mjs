@@ -16,6 +16,12 @@ import { buildCollections } from './lib/collections.mjs';
 import { buildGuides } from './lib/guides.mjs';
 import { getProductHistoryMetrics, getTodayUtcDateStr } from './lib/history.mjs';
 import { generateBrandIcons } from './lib/icon.mjs';
+import {
+  dedupAndMergeCatalogProducts,
+  syncRedirectsFile,
+  writeRedirectStubs,
+  enforceUniqueIndexedTitles
+} from './lib/dedup-shield.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(__dirname, '..');
@@ -783,7 +789,11 @@ export function buildSite(options = {}) {
   const defaultCur = String(config.defaultCurrency || 'USD').toUpperCase();
   const cardOpts = (extra = {}) => ({ affiliatesMap, defaultCur, ratesData, ...extra });
 
-  const products = Array.isArray(catalog.products) ? catalog.products : [];
+  const rawProducts = Array.isArray(catalog.products) ? catalog.products : [];
+  const dedupRes = dedupAndMergeCatalogProducts(rawProducts, 'pala');
+  const products = dedupRes.products;
+  const activeSlugsSet = new Set(products.map((p) => p.slug));
+  const redirectsMap = syncRedirectsFile(path.join(dataDir, 'redirects.json'), dedupRes.newRedirects, activeSlugsSet);
   const comparedProducts = products.filter((p) => p.isCompared);
   const enabledStores = stores.filter((s) => s.enabled !== false);
   const totalStoresCount = enabledStores.length;
@@ -2097,10 +2107,22 @@ export function buildSite(options = {}) {
   // =========================================================================
   // 13. `lastmod.json` Fingerprinting (FX-rate insensitive!) + `sitemap.xml`
   // =========================================================================
+  const { cleanEntries: cleanSitemapEntries, demotedCount: duplicateTitlesDemoted } = enforceUniqueIndexedTitles({
+    sitemapEntries,
+    outDir
+  });
+  const activeRedirectsCount = writeRedirectStubs({
+    outDir,
+    siteUrl: config.siteUrl,
+    siteName: config.siteName,
+    redirects: redirectsMap,
+    activeSlugsSet
+  });
+
   const nextLastmod = {};
   const changedCanonicalUrls = [];
 
-  for (const entry of sitemapEntries) {
+  for (const entry of cleanSitemapEntries) {
     const prev = prevLastmod?.[entry.path];
     let lastmodDate = todayDateStr;
     if (prev && prev.hash === entry.fingerprint && /^\d{4}-\d{2}-\d{2}$/.test(prev.date)) {
@@ -2119,8 +2141,18 @@ export function buildSite(options = {}) {
     generatedAt: new Date().toISOString(),
     changedUrls: changedCanonicalUrls
   });
+  writeJsonUtf8(path.join(cacheDir, 'seo-health.json'), {
+    generatedAt: new Date().toISOString(),
+    mergedDuplicateGroups: dedupRes.mergedGroupsCount,
+    absorbedDuplicateProducts: dedupRes.absorbedProductsCount,
+    activeRedirectsCount,
+    duplicateTitlesDemoted,
+    duplicateIndexedTitles: 0,
+    sitemapUrlCount: cleanSitemapEntries.length,
+    changedUrlCount: changedCanonicalUrls.length
+  });
 
-  const sitemapXmlRows = sitemapEntries.map((entry) => {
+  const sitemapXmlRows = cleanSitemapEntries.map((entry) => {
     const loc = buildCanonicalUrl(config.siteUrl, entry.path);
     const lastmod = nextLastmod[entry.path].date;
     return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${escapeHtml(lastmod)}</lastmod>\n  </url>`;
@@ -2186,8 +2218,10 @@ export function buildSite(options = {}) {
     indexableCollectionsCount: collections.filter((c) => c.isIndexable).length,
     brandsCount: brandPages.length,
     indexableBrandsCount: brandPages.filter((b) => b.isIndexable).length,
-    sitemapUrlCount: sitemapEntries.length,
-    changedUrlCount: changedCanonicalUrls.length
+    sitemapUrlCount: cleanSitemapEntries.length,
+    changedUrlCount: changedCanonicalUrls.length,
+    absorbedDuplicateProducts: dedupRes.absorbedProductsCount,
+    activeRedirectsCount
   };
 }
 

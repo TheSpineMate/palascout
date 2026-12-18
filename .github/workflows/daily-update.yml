@@ -108,6 +108,7 @@ jobs:
           else
             git add data/lastmod.json
           fi
+          [ -f data/redirects.json ] && git add data/redirects.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): automated price refresh $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
             git pull --rebase -X theirs origin main
