@@ -1,6 +1,6 @@
 {
   "floorDate": "2026-12-17",
-  "updatedAt": "2026-12-19T04:50:08.452Z",
+  "updatedAt": "2026-12-19T10:16:36.522Z",
   "products": {
     "bullpadel-vertex-05-geo-2027-padel-racket": [
       {
@@ -657,7 +657,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 192.62
+        "p": 175.55
       }
     ],
     "head-coello-motion-2026-padel-racket": [
@@ -685,7 +685,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 247.64
+        "p": 213.01
       }
     ],
     "siux-electra-pro-2027-white-padel-racket": [
@@ -797,7 +797,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 64.22
+        "p": 63.87
       }
     ],
     "babolat-sensa-womens-padel-shoes": [
@@ -853,7 +853,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 206.53
+        "p": 191.6
       }
     ],
     "adidas-metalbone-hrd-plus-2026-padel-racket": [
@@ -993,7 +993,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 258.09
+        "p": 238.7
       }
     ],
     "adidas-cross-it-team-light-2026-padel-racket": [
@@ -1147,7 +1147,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 224.73
+        "p": 207.66
       }
     ],
     "adidas-cross-it-light-2026-padel-racket": [
@@ -1567,7 +1567,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 154.08
+        "p": 144.5
       }
     ],
     "siux-pegasus-pro-2027-black-padel-racket": [
@@ -1777,7 +1777,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 66.33
+        "p": 63.87
       }
     ],
     "siux-obsidian-elite-2027-padel-racket": [
@@ -2127,7 +2127,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 209.74
+        "p": 190.48
       }
     ],
     "adidas-metalbone-3-4-2025-padel-racket": [
@@ -2141,7 +2141,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 199
+        "p": 190.48
       }
     ],
     "bullpadel-performance-comfort-2026-womens-padel-shoes": [
@@ -2645,7 +2645,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 232.22
+        "p": 246.08
       }
     ],
     "siux-electra-elite-2027-padel-racket": [
@@ -4059,7 +4059,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 216.25
+        "p": 204.73
       }
     ],
     "bullpadel-neuron-02-premier-2026-padel-racket": [
@@ -4409,7 +4409,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 209.74
+        "p": 190.48
       }
     ],
     "siux-fenix-pro-2026-black-padel-racket": [
@@ -4759,7 +4759,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 117.69
+        "p": 159.31
       }
     ],
     "adidas-metalbone-carbon-control-2026-padel-racket": [
@@ -7769,7 +7769,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 184.06
+        "p": 181.97
       }
     ],
     "cork-supreme-hybrid-iv-padel-racket": [
@@ -8357,7 +8357,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 116.62
+        "p": 121.55
       }
     ],
     "babolat-alioth-junior-padel-racket": [
@@ -8427,7 +8427,7 @@
       },
       {
         "d": "2026-12-19",
-        "p": 129.99
+        "p": 160.45
       }
     ],
     "wilson-defy-ls-v1-se-padel-racket": [
@@ -40016,6 +40016,10 @@
       {
         "d": "2026-12-17",
         "p": 189.53
+      },
+      {
+        "d": "2026-12-19",
+        "p": 190.48
       }
     ],
     "oxdog-ultimate-pro-2024-padel-racket": [
@@ -48776,6 +48780,54 @@
       {
         "d": "2026-12-19",
         "p": 285
+      }
+    ],
+    "oxdog-pure-pro-plus-hes-carbon-powerribs-sand-hy-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 314.64
+      }
+    ],
+    "oxdog-ultimate-max-light-carbontouch-dm-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 361.74
+      }
+    ],
+    "oxdog-ultimate-pro-smash-hes-carbon-silentspeed-3d-sand-dm-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 332.84
+      }
+    ],
+    "royal-padel-m27-polyethylene-carbon-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 269.74
+      }
+    ],
+    "royal-padel-rp-37-anniversary-light-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 255.83
+      }
+    ],
+    "royal-padel-rp-fury-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 269.74
+      }
+    ],
+    "royal-padel-rp-race-light-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 269.74
+      }
+    ],
+    "royal-padel-rp-whip-light-2027-padel-racket": [
+      {
+        "d": "2026-12-19",
+        "p": 213.01
       }
     ]
   }
