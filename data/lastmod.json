@@ -1,30 +1,30 @@
 {
   "/": {
-    "hash": "4c47bc9d79e25bc3dfc1",
+    "hash": "c186581847810ed76714",
     "date": "2026-12-20"
   },
   "/power-rackets/": {
-    "hash": "4feae74e834ea76a4705",
+    "hash": "bc78b6952497e01f6965",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/": {
-    "hash": "3773c855e3777bc6006a",
+    "hash": "d8e4f9f52044d49f18ad",
     "date": "2026-12-20"
   },
   "/control-rackets/": {
-    "hash": "b703814a804d86d069f8",
+    "hash": "f4b2101747cc86395a92",
     "date": "2026-12-20"
   },
   "/light-rackets/": {
-    "hash": "d90a72178c8a36c6d569",
+    "hash": "4bf72f7f9037176647cf",
     "date": "2026-12-20"
   },
   "/padel-shoes/": {
-    "hash": "ea8bc4c2597312b6c934",
+    "hash": "4d905c09c2c3cbc409d4",
     "date": "2026-12-20"
   },
   "/power-rackets/18k-carbon/": {
-    "hash": "d550e959d79c28deda2f",
+    "hash": "350d24c5dd666c4e3e83",
     "date": "2026-12-20"
   },
   "/power-rackets/12k-carbon/": {
@@ -36,7 +36,7 @@
     "date": "2026-12-19"
   },
   "/power-rackets/fiberglass/": {
-    "hash": "12fc27eb8115e30c50a0",
+    "hash": "821c69b4d8b901584ffe",
     "date": "2026-12-20"
   },
   "/power-rackets/hard-eva/": {
@@ -44,7 +44,7 @@
     "date": "2026-12-20"
   },
   "/power-rackets/soft-comfort/": {
-    "hash": "a3884eb8a5d5d7076bdc",
+    "hash": "2d488c538e747846467f",
     "date": "2026-12-20"
   },
   "/power-rackets/2027/": {
@@ -52,7 +52,7 @@
     "date": "2026-12-19"
   },
   "/power-rackets/2026/": {
-    "hash": "dc496d0f825d38ea0080",
+    "hash": "f38986d5d87ef53e4436",
     "date": "2026-12-20"
   },
   "/power-rackets/2025/": {
@@ -64,15 +64,15 @@
     "date": "2026-12-19"
   },
   "/power-rackets/under-150/": {
-    "hash": "3fe647a2a2a285b0973e",
+    "hash": "956e70d2077a9bd647e8",
     "date": "2026-12-20"
   },
   "/power-rackets/under-200/": {
-    "hash": "244b504ee82d26216550",
+    "hash": "8306ea556eb46ab57646",
     "date": "2026-12-20"
   },
   "/power-rackets/under-250/": {
-    "hash": "a5a4f21547a80f022a16",
+    "hash": "998cf178e2f8518879c4",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/18k-carbon/": {
@@ -80,7 +80,7 @@
     "date": "2026-12-19"
   },
   "/hybrid-rackets/12k-carbon/": {
-    "hash": "702a786e34c0325cc00c",
+    "hash": "708450e3857178c18995",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/3k-carbon/": {
@@ -96,15 +96,15 @@
     "date": "2026-12-19"
   },
   "/hybrid-rackets/soft-comfort/": {
-    "hash": "4dfa9a0d5212388f9976",
+    "hash": "c6c9c7997d74f6834881",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/2027/": {
-    "hash": "23ca95fcd7f6cf06db1e",
+    "hash": "b1dda4232542357a9942",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/2026/": {
-    "hash": "4471250dcb1136e5862a",
+    "hash": "1e2017ba3fd758bf65ff",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/2025/": {
@@ -116,15 +116,15 @@
     "date": "2026-12-20"
   },
   "/hybrid-rackets/under-150/": {
-    "hash": "0b04965dc061e5abaf69",
+    "hash": "472fa2132054ff93b117",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/under-200/": {
-    "hash": "42b31bbe5f237e596a8f",
+    "hash": "f833b14e7bd5531d22f0",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/under-250/": {
-    "hash": "ca84e9a68e3c404b3e3a",
+    "hash": "4e912f7bb2970b5d23b0",
     "date": "2026-12-20"
   },
   "/control-rackets/18k-carbon/": {
@@ -132,11 +132,11 @@
     "date": "2026-12-19"
   },
   "/control-rackets/12k-carbon/": {
-    "hash": "2a5c3558c75e1a8faef0",
+    "hash": "b1a40ac075961799ece5",
     "date": "2026-12-20"
   },
   "/control-rackets/3k-carbon/": {
-    "hash": "b6fa000fb05b9f782322",
+    "hash": "adb820340b0610619924",
     "date": "2026-12-20"
   },
   "/control-rackets/fiberglass/": {
@@ -144,51 +144,51 @@
     "date": "2026-12-20"
   },
   "/control-rackets/hard-eva/": {
-    "hash": "89caaf332c33f7ed6130",
+    "hash": "fce5a7b64003a0cc46b6",
     "date": "2026-12-20"
   },
   "/control-rackets/soft-comfort/": {
-    "hash": "e07f754a13cf5fdd2bb0",
+    "hash": "693ce1fa6394ed327904",
     "date": "2026-12-20"
   },
   "/control-rackets/2027/": {
-    "hash": "b68231ac32018a49986d",
-    "date": "2026-12-19"
+    "hash": "ec26237043d2d2e0b250",
+    "date": "2026-12-20"
   },
   "/control-rackets/2026/": {
-    "hash": "c069e04ae934b26559de",
+    "hash": "0863be6b84fa7c630853",
     "date": "2026-12-20"
   },
   "/control-rackets/2025/": {
-    "hash": "a6650395380e4a25e486",
-    "date": "2026-12-18"
+    "hash": "1566a971334d4715258c",
+    "date": "2026-12-20"
   },
   "/control-rackets/under-100/": {
     "hash": "50956893b934807df574",
     "date": "2026-12-20"
   },
   "/control-rackets/under-150/": {
-    "hash": "79fcf8cb13abfb3aac9e",
+    "hash": "4e8a6b9c9e844427eee7",
     "date": "2026-12-20"
   },
   "/control-rackets/under-200/": {
-    "hash": "0643f9db9b617c388353",
+    "hash": "291c97e8ef4f2e2a4985",
     "date": "2026-12-20"
   },
   "/control-rackets/under-250/": {
-    "hash": "ea18e93c579cd8f6ecd6",
+    "hash": "6486db8b3687d13252ae",
     "date": "2026-12-20"
   },
   "/light-rackets/diamond/": {
-    "hash": "0b2be58b24ad404e3d86",
+    "hash": "3d6ae7da2747a2d4cc91",
     "date": "2026-12-20"
   },
   "/light-rackets/teardrop/": {
-    "hash": "739c6fdc8e773252b203",
+    "hash": "b29362656291da4da00d",
     "date": "2026-12-20"
   },
   "/light-rackets/round/": {
-    "hash": "e5efef122ecc24fd51c1",
+    "hash": "e33cb40c4ed14224b995",
     "date": "2026-12-20"
   },
   "/light-rackets/12k-carbon/": {
@@ -200,15 +200,15 @@
     "date": "2026-12-19"
   },
   "/light-rackets/fiberglass/": {
-    "hash": "588d49acdfccdeddfc07",
+    "hash": "81c38b95b845cc1965e8",
     "date": "2026-12-20"
   },
   "/light-rackets/soft-comfort/": {
-    "hash": "b052943cbb4f635d1d9f",
+    "hash": "12410069265ee1737e0a",
     "date": "2026-12-20"
   },
   "/light-rackets/womens/": {
-    "hash": "199b399bf79e14b7700f",
+    "hash": "b2ca76ef87c2e8c490cc",
     "date": "2026-12-20"
   },
   "/light-rackets/junior/": {
@@ -216,31 +216,31 @@
     "date": "2026-12-19"
   },
   "/light-rackets/2027/": {
-    "hash": "b094e411350207a3aeb0",
+    "hash": "6b65cedb92a77ff30644",
     "date": "2026-12-20"
   },
   "/light-rackets/2026/": {
-    "hash": "374821db46a62c1440fe",
+    "hash": "2335a745da717f06b8bd",
     "date": "2026-12-20"
   },
   "/light-rackets/2025/": {
-    "hash": "e1954268d784781745ee",
+    "hash": "21036d6d6f0bd8d2132b",
     "date": "2026-12-20"
   },
   "/light-rackets/under-100/": {
-    "hash": "52130b826fcefd2a71c1",
+    "hash": "cf7a24212c90b558f669",
     "date": "2026-12-20"
   },
   "/light-rackets/under-150/": {
-    "hash": "6198e0c2c913fb48daa5",
+    "hash": "4d64e9acbbad1b8839c0",
     "date": "2026-12-20"
   },
   "/light-rackets/under-200/": {
-    "hash": "b3192c2fca99e333f70f",
+    "hash": "ea372ea80463d9426c60",
     "date": "2026-12-20"
   },
   "/light-rackets/under-250/": {
-    "hash": "09fa500ab8526a943225",
+    "hash": "137ffbe22d667d924b7a",
     "date": "2026-12-20"
   },
   "/padel-shoes/vibram/": {
@@ -248,7 +248,7 @@
     "date": "2026-12-19"
   },
   "/padel-shoes/clay-sole/": {
-    "hash": "323b2cab1baa97958703",
+    "hash": "1aaebda9827b833ada2d",
     "date": "2026-12-20"
   },
   "/padel-shoes/mondo-turf/": {
@@ -256,11 +256,11 @@
     "date": "2026-12-19"
   },
   "/padel-shoes/mens/": {
-    "hash": "773f059c408d28b866bb",
+    "hash": "0a1992c6a3f7f4ff96e4",
     "date": "2026-12-20"
   },
   "/padel-shoes/womens/": {
-    "hash": "e8105877b82872048c75",
+    "hash": "384d5c98f1de5f7149a8",
     "date": "2026-12-20"
   },
   "/padel-shoes/2027/": {
@@ -276,15 +276,15 @@
     "date": "2026-12-19"
   },
   "/padel-shoes/under-100/": {
-    "hash": "f41324ce20954d62be0f",
+    "hash": "d283d48f731f1fd9f6e3",
     "date": "2026-12-20"
   },
   "/padel-shoes/under-150/": {
-    "hash": "7ba34c7009791b5ba864",
+    "hash": "fa07d23d9fa85ff6d875",
     "date": "2026-12-20"
   },
   "/power-rackets/bullpadel/": {
-    "hash": "5fba9f02c891ac55ac55",
+    "hash": "b52a254b6ce2b1f298f2",
     "date": "2026-12-20"
   },
   "/power-rackets/adidas/": {
@@ -292,7 +292,7 @@
     "date": "2026-12-20"
   },
   "/control-rackets/adidas/": {
-    "hash": "68ca8a990ade93e7fbbf",
+    "hash": "cd33a804661e9239cc32",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/bullpadel/": {
@@ -300,15 +300,15 @@
     "date": "2026-12-20"
   },
   "/light-rackets/adidas/": {
-    "hash": "c414df43831b8c337bd8",
+    "hash": "4e78498f57b877809779",
     "date": "2026-12-20"
   },
   "/light-rackets/bullpadel/": {
-    "hash": "94529c7c47ac043b7a17",
+    "hash": "b4dd96a53283920b57c9",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/nox/": {
-    "hash": "eee4454c9dbe9eec6883",
+    "hash": "d4908939868d5ef28287",
     "date": "2026-12-20"
   },
   "/light-rackets/nox/": {
@@ -316,35 +316,35 @@
     "date": "2026-12-19"
   },
   "/power-rackets/head/": {
-    "hash": "00bfe9a13517e9608909",
-    "date": "2026-12-19"
+    "hash": "1cfb7b4c7544b2813e4a",
+    "date": "2026-12-20"
   },
   "/hybrid-rackets/head/": {
-    "hash": "9a5d41c49446365a9e6c",
+    "hash": "437a118abfaf56b224dd",
     "date": "2026-12-20"
   },
   "/control-rackets/nox/": {
-    "hash": "0619006163c1fe77f4ba",
-    "date": "2026-12-19"
+    "hash": "f1a7c13c012ddd8b82ad",
+    "date": "2026-12-20"
   },
   "/light-rackets/head/": {
     "hash": "919c944146663bad2703",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/siux/": {
-    "hash": "153ff391f053d0c2b26b",
+    "hash": "30958b95dd1446e75e17",
     "date": "2026-12-20"
   },
   "/padel-shoes/bullpadel/": {
-    "hash": "ce90c73ff19e8af02745",
-    "date": "2026-12-19"
+    "hash": "e78ef85460eecb9a9990",
+    "date": "2026-12-20"
   },
   "/power-rackets/nox/": {
     "hash": "341b2c8bdcb553c05a06",
     "date": "2026-12-19"
   },
   "/hybrid-rackets/adidas/": {
-    "hash": "46db706137f2785afb0a",
+    "hash": "8b3f5df762c7c11c0daa",
     "date": "2026-12-20"
   },
   "/padel-shoes/babolat/": {
@@ -372,7 +372,7 @@
     "date": "2026-12-19"
   },
   "/padel-shoes/adidas/": {
-    "hash": "6c5bda26e848d33f3b0a",
+    "hash": "2e3dff0eb017f7d78563",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/wilson/": {
@@ -384,7 +384,7 @@
     "date": "2026-12-18"
   },
   "/control-rackets/starvie/": {
-    "hash": "217cc2f0c332c879f280",
+    "hash": "82faa67aead11ab174eb",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/starvie/": {
@@ -392,7 +392,7 @@
     "date": "2026-12-18"
   },
   "/power-rackets/starvie/": {
-    "hash": "f336d82cce41777ba491",
+    "hash": "cd77b1cbd09ec93872f0",
     "date": "2026-12-20"
   },
   "/power-rackets/wilson/": {
@@ -423,16 +423,16 @@
     "hash": "00e06fb81c18aa1dc34e",
     "date": "2026-12-18"
   },
-  "/power-rackets/tecnifibre/": {
-    "hash": "82759022f95104e716f7",
-    "date": "2026-12-18"
-  },
   "/padel-shoes/head/": {
     "hash": "9171806d0959fd202354",
     "date": "2026-12-19"
   },
   "/control-rackets/siux/": {
-    "hash": "544ebd45e50ec6d3d5cb",
+    "hash": "de50837994e017e8995f",
+    "date": "2026-12-20"
+  },
+  "/power-rackets/tecnifibre/": {
+    "hash": "9bbd9b899430653927e7",
     "date": "2026-12-20"
   },
   "/hybrid-rackets/oxdog/": {
@@ -448,7 +448,7 @@
     "date": "2026-12-19"
   },
   "/control-rackets/dunlop/": {
-    "hash": "2e2d2c64e2eaeb7f9808",
+    "hash": "879a135c394c1622f3e7",
     "date": "2026-12-20"
   },
   "/light-rackets/lok/": {
@@ -468,7 +468,7 @@
     "date": "2026-12-18"
   },
   "/light-rackets/wilson/": {
-    "hash": "9b79e9970a2ff77a32c5",
+    "hash": "f582a2cdfc02f9c57c9b",
     "date": "2026-12-20"
   },
   "/power-rackets/lok/": {
@@ -485,10 +485,6 @@
   },
   "/hybrid-rackets/lok/": {
     "hash": "d602cd984a1a4388adb7",
-    "date": "2026-12-19"
-  },
-  "/power-rackets/dunlop/": {
-    "hash": "aeb40eeaffb6717b2dc6",
     "date": "2026-12-19"
   },
   "/control-rackets/vibor-a/": {
@@ -523,6 +519,10 @@
     "hash": "1647a04b184e506ef0a8",
     "date": "2026-12-18"
   },
+  "/power-rackets/dunlop/": {
+    "hash": "ca5e3b826464f579d786",
+    "date": "2026-12-20"
+  },
   "/control-rackets/osaka/": {
     "hash": "4273005c0c19e13a8148",
     "date": "2026-12-19"
@@ -532,19 +532,19 @@
     "date": "2026-12-18"
   },
   "/brands/": {
-    "hash": "ad2c2510b3976cbb325f",
+    "hash": "b67407d740c760d78555",
     "date": "2026-12-20"
   },
   "/brands/bullpadel/": {
-    "hash": "a7a295d0ff61a83a51b4",
+    "hash": "61ee17310abefbfcab67",
     "date": "2026-12-20"
   },
   "/brands/adidas/": {
-    "hash": "1d2acf5fe50509886317",
+    "hash": "57cf593792a5fd5a9c35",
     "date": "2026-12-20"
   },
   "/brands/nox/": {
-    "hash": "2599f47021134bd16a68",
+    "hash": "bdd93012bd7e004ca686",
     "date": "2026-12-20"
   },
   "/brands/babolat/": {
@@ -552,19 +552,19 @@
     "date": "2026-12-20"
   },
   "/brands/wilson/": {
-    "hash": "cf72b2864fb9e7d3c2aa",
+    "hash": "b8102b4d3c9c4ef303c9",
     "date": "2026-12-20"
   },
   "/brands/head/": {
-    "hash": "51eece88544d1b56b593",
+    "hash": "4fc50c3f600de901c654",
     "date": "2026-12-20"
   },
   "/brands/siux/": {
-    "hash": "1a5b8a4e879cf67c7a3b",
+    "hash": "c753e90bdd1582777edc",
     "date": "2026-12-20"
   },
   "/brands/starvie/": {
-    "hash": "06dd1a4352e0e141ec6b",
+    "hash": "ef37dd47623c629954cb",
     "date": "2026-12-20"
   },
   "/brands/lok/": {
@@ -580,11 +580,11 @@
     "date": "2026-12-19"
   },
   "/brands/asics/": {
-    "hash": "72d2fb0db7424f3687db",
+    "hash": "1a65b0b974dce9ad8107",
     "date": "2026-12-20"
   },
   "/brands/dunlop/": {
-    "hash": "a6da2545dfe731eb17f7",
+    "hash": "2c188b0c7ddaa4ad1569",
     "date": "2026-12-20"
   },
   "/brands/osaka/": {
@@ -592,8 +592,8 @@
     "date": "2026-12-19"
   },
   "/brands/tecnifibre/": {
-    "hash": "547b1a5922f5035834ac",
-    "date": "2026-12-18"
+    "hash": "a77d05aa7a2db66e5499",
+    "date": "2026-12-20"
   },
   "/brands/k-swiss/": {
     "hash": "49dd89ea60be01b43c58",
@@ -643,17 +643,17 @@
     "hash": "9cc607b61ce6e73db7c8",
     "date": "2026-12-19"
   },
-  "/p/adidas-metalbone-control-2027-padel-racket/": {
-    "hash": "086de50583890e50854f",
-    "date": "2026-12-20"
-  },
   "/p/adidas-metalbone-carbon-control-2027-padel-racket/": {
-    "hash": "e5cf13aec7d5a9ba0a13",
-    "date": "2026-12-19"
+    "hash": "522faf9a0b156f001141",
+    "date": "2026-12-20"
   },
   "/p/bullpadel-vertex-05-hybrid-2027-padel-racket/": {
     "hash": "f2515fd5ced22dac8a6e",
     "date": "2026-12-18"
+  },
+  "/p/adidas-metalbone-control-2027-padel-racket/": {
+    "hash": "3ee992bfffb036cf22a2",
+    "date": "2026-12-20"
   },
   "/p/bullpadel-vertex-05-2027-padel-racket/": {
     "hash": "14620655a7662c637fff",
@@ -696,8 +696,8 @@
     "date": "2026-12-18"
   },
   "/p/adidas-arrow-hit-2027-padel-racket/": {
-    "hash": "6d8bfc7f1213b913d3ef",
-    "date": "2026-12-19"
+    "hash": "cdbae4394c659153966d",
+    "date": "2026-12-20"
   },
   "/p/adidas-metalbone-superlight-2027-padel-racket/": {
     "hash": "73aae697eccad494f186",
@@ -731,10 +731,6 @@
     "hash": "24fe4745b43353d389ac",
     "date": "2026-12-20"
   },
-  "/p/adidas-cross-it-control-2027-padel-racket/": {
-    "hash": "d341f6ee3d02e44b5a38",
-    "date": "2026-12-20"
-  },
   "/p/head-coello-pro-2026-padel-racket/": {
     "hash": "f52895767965d68299cb",
     "date": "2026-12-19"
@@ -744,7 +740,7 @@
     "date": "2026-12-19"
   },
   "/p/adidas-arrow-hit-team-2027-padel-racket/": {
-    "hash": "d614a19d4907c4d03970",
+    "hash": "80d6f3d39643ae7fd62d",
     "date": "2026-12-20"
   },
   "/p/head-extreme-pro-2026-padel-racket/": {
@@ -760,11 +756,15 @@
     "date": "2026-12-19"
   },
   "/p/adidas-arrow-hit-carbon-2027-padel-racket/": {
-    "hash": "087161250afcc6792028",
-    "date": "2026-12-19"
+    "hash": "66863cddf278fbb56c83",
+    "date": "2026-12-20"
   },
   "/p/adidas-cross-it-carbon-control-2027-padel-racket/": {
     "hash": "c77e9d3a02c23ccb8c54",
+    "date": "2026-12-20"
+  },
+  "/p/adidas-cross-it-control-2027-padel-racket/": {
+    "hash": "7715911b45b1a142e608",
     "date": "2026-12-20"
   },
   "/p/head-coello-motion-2026-padel-racket/": {
@@ -812,8 +812,8 @@
     "date": "2026-12-19"
   },
   "/p/adidas-cross-it-carbon-2027-padel-racket/": {
-    "hash": "85d0a977e19f4d28f44d",
-    "date": "2026-12-19"
+    "hash": "1c729059fb530d85c3fd",
+    "date": "2026-12-20"
   },
   "/p/adidas-drive-blue-2027-padel-racket/": {
     "hash": "f34209c1e54e62190ea0",
@@ -826,10 +826,6 @@
   "/p/bullpadel-neuron-02-2027-padel-racket/": {
     "hash": "fff1033a75f3c396fd69",
     "date": "2026-12-18"
-  },
-  "/p/head-speed-pro-2027-padel-racket/": {
-    "hash": "3d3fbb41cd2eebad27f5",
-    "date": "2026-12-20"
   },
   "/p/head-speed-motion-2027-padel-racket/": {
     "hash": "9f989c3f920d712ec2c0",
@@ -859,6 +855,10 @@
     "hash": "991cc87952e53d4916c6",
     "date": "2026-12-18"
   },
+  "/p/head-speed-pro-2027-padel-racket/": {
+    "hash": "6407e01b322f7c5193f9",
+    "date": "2026-12-20"
+  },
   "/p/adidas-match-light-2027-padel-racket/": {
     "hash": "1c5f75f5a48b99e713f9",
     "date": "2026-12-19"
@@ -876,11 +876,11 @@
     "date": "2026-12-19"
   },
   "/p/bullpadel-hack-04-2026-padel-racket/": {
-    "hash": "843e2a22d705ea7d1094",
+    "hash": "35b7e1581df687f050a4",
     "date": "2026-12-20"
   },
   "/p/bullpadel-xplo-comfort-2026-padel-racket/": {
-    "hash": "16cd6fcf5125e6336ab1",
+    "hash": "60a101c64efb3c2789da",
     "date": "2026-12-20"
   },
   "/p/bullpadel-xplo-2026-padel-racket/": {
@@ -892,7 +892,7 @@
     "date": "2026-12-17"
   },
   "/p/bullpadel-icon-2026-padel-racket/": {
-    "hash": "5edfc7ad4a29cb876d7b",
+    "hash": "63001f4c03047c8d36d4",
     "date": "2026-12-20"
   },
   "/p/head-extreme-motion-2026-padel-racket/": {
@@ -959,10 +959,6 @@
     "hash": "b15ecc4f9f1e774171d9",
     "date": "2026-12-19"
   },
-  "/p/adidas-cross-it-light-2026-padel-racket/": {
-    "hash": "061b680c142494defaa7",
-    "date": "2026-12-19"
-  },
   "/p/nox-pro-cup-soft-2027-padel-racket/": {
     "hash": "c908b0903a6e0ec09b6d",
     "date": "2026-12-18"
@@ -972,7 +968,7 @@
     "date": "2026-12-19"
   },
   "/p/adidas-match-lime-2027-padel-racket/": {
-    "hash": "33da9bf924cde4a79114",
+    "hash": "bdbfa4da71e5085c160b",
     "date": "2026-12-20"
   },
   "/p/adidas-arrow-hit-team-control-light-2027-padel-racket/": {
@@ -982,10 +978,6 @@
   "/p/head-coello-motion-2025-padel-racket/": {
     "hash": "6f68ff7b3adf19545cd2",
     "date": "2026-12-18"
-  },
-  "/p/head-coello-team-2026-padel-racket/": {
-    "hash": "75832c602a9848024dcc",
-    "date": "2026-12-19"
   },
   "/p/head-extreme-one-2025-padel-racket/": {
     "hash": "e37b8b8a20bcad3fd30f",
@@ -1007,13 +999,17 @@
     "hash": "d4c1ae742be3385a1510",
     "date": "2026-12-18"
   },
+  "/p/adidas-cross-it-light-2026-padel-racket/": {
+    "hash": "dda44f36d5e5eb55de39",
+    "date": "2026-12-20"
+  },
   "/p/siux-diablo-elite-2027-padel-racket/": {
     "hash": "880d40044fdc2d0da437",
     "date": "2026-12-18"
   },
   "/p/siux-fenix-pro-2027-black-padel-racket/": {
-    "hash": "f3f3aa956a90a671cb4c",
-    "date": "2026-12-18"
+    "hash": "6f01e98ea13e3a57467a",
+    "date": "2026-12-20"
   },
   "/p/siux-valkiria-elite-2027-padel-racket/": {
     "hash": "3701ed17142c71ab5931",
@@ -1071,6 +1067,10 @@
     "hash": "9073996704590af42742",
     "date": "2026-12-19"
   },
+  "/p/head-coello-team-2026-padel-racket/": {
+    "hash": "3419f5396e9f1be21bde",
+    "date": "2026-12-20"
+  },
   "/p/adidas-cross-it-carbon-2026-padel-racket/": {
     "hash": "b1d07ec18dc5a03868a5",
     "date": "2026-12-18"
@@ -1112,7 +1112,7 @@
     "date": "2026-12-18"
   },
   "/p/bullpadel-vertex-vibram-2026-mens-padel-shoes/": {
-    "hash": "85d30bfb955478fb3df6",
+    "hash": "7fc0c913a6a6cd1ea8b3",
     "date": "2026-12-20"
   },
   "/p/babolat-veron-3-1-lebron-padel-racket/": {
@@ -1252,7 +1252,7 @@
     "date": "2026-12-18"
   },
   "/p/adidas-crazyquick-boost-mens-padel-shoes/": {
-    "hash": "5a68efca8718304a89b4",
+    "hash": "d544818a54179520584c",
     "date": "2026-12-20"
   },
   "/p/head-coello-pro-2025-padel-racket/": {
@@ -1276,7 +1276,7 @@
     "date": "2026-12-18"
   },
   "/p/wilson-endure-pro-v1-padel-racket/": {
-    "hash": "8b920ed82981a4dc6dc4",
+    "hash": "99221b29d5cb978ffe13",
     "date": "2026-12-20"
   },
   "/p/babolat-veron-3-0-2026-lebron-padel-racket/": {
@@ -1306,10 +1306,6 @@
   "/p/babolat-veron-3-1-2027-lebron-padel-racket/": {
     "hash": "0dbe5d711732e565b7d7",
     "date": "2026-12-17"
-  },
-  "/p/bullpadel-ionic-power-2026-padel-racket/": {
-    "hash": "672e69ef72e38bfc03f9",
-    "date": "2026-12-20"
   },
   "/p/wilson-endure-ls-v1-padel-racket/": {
     "hash": "279e7b8aa9b631acadda",
@@ -1412,11 +1408,11 @@
     "date": "2026-12-19"
   },
   "/p/head-one-ultralight-black-padel-racket/": {
-    "hash": "0ab82596c4d1eca27302",
+    "hash": "d844213e7040b03d7def",
     "date": "2026-12-20"
   },
   "/p/head-one-ultralight-white-padel-racket/": {
-    "hash": "b4be651c33daf15f2ec3",
+    "hash": "8d7e1f7308e0b1993142",
     "date": "2026-12-20"
   },
   "/p/babolat-technical-veron-3-0-padel-racket/": {
@@ -1428,7 +1424,7 @@
     "date": "2026-12-18"
   },
   "/p/babolat-dyna-energy-padel-racket/": {
-    "hash": "9fb8b55af05a91ac72d3",
+    "hash": "364b68e6b972313b5697",
     "date": "2026-12-20"
   },
   "/p/wilson-endure-pro-v1-2026-padel-racket/": {
@@ -1436,7 +1432,7 @@
     "date": "2026-12-18"
   },
   "/p/adidas-crazyquick-ls-womens-padel-shoes/": {
-    "hash": "5a79efc5d9359cba4e26",
+    "hash": "419681b94dbc79ebd50c",
     "date": "2026-12-20"
   },
   "/p/babolat-technical-origin-plus-padel-racket/": {
@@ -1450,6 +1446,10 @@
   "/p/babolat-air-viper-2-6-2026-padel-racket/": {
     "hash": "f15773e8dc443bb8369d",
     "date": "2026-12-19"
+  },
+  "/p/bullpadel-ionic-power-2026-padel-racket/": {
+    "hash": "738f36c577b59bd808e3",
+    "date": "2026-12-20"
   },
   "/p/wilson-hurakn-lite-womens-padel-shoes/": {
     "hash": "44a45ad1e492c644dfda",
@@ -1564,8 +1564,8 @@
     "date": "2026-12-18"
   },
   "/p/head-radical-team-2026-padel-racket/": {
-    "hash": "52342e311d7e51067c64",
-    "date": "2026-12-17"
+    "hash": "7ba4965da704cebf0b9e",
+    "date": "2026-12-20"
   },
   "/p/nox-ea10-ventus-hybrid-12k-xtrem-2026-padel-racket/": {
     "hash": "f5d0e41ae417f1c2370d",
@@ -1615,10 +1615,6 @@
     "hash": "2ef0a3ca9d1a6ae50517",
     "date": "2026-12-18"
   },
-  "/p/tecnifibre-bomba-speed-padel-racket/": {
-    "hash": "ea209a1fee5bee07c1ce",
-    "date": "2026-12-17"
-  },
   "/p/oxdog-ultimate-pro-plus-2026-padel-racket/": {
     "hash": "4690ba768eac0a7954b0",
     "date": "2026-12-18"
@@ -1656,8 +1652,8 @@
     "date": "2026-12-18"
   },
   "/p/adidas-arrow-hit-team-light-2027-padel-racket/": {
-    "hash": "f271ac22e3cd6bd4f11a",
-    "date": "2026-12-19"
+    "hash": "2cba3ae3332056d7925b",
+    "date": "2026-12-20"
   },
   "/p/nox-x-one-2026-padel-racket/": {
     "hash": "c4319283b244e5fbf301",
@@ -1704,7 +1700,7 @@
     "date": "2026-12-18"
   },
   "/p/bullpadel-pearl-cloud-2025-padel-racket/": {
-    "hash": "a3dfecbefc4b365dbd8f",
+    "hash": "cc15e9e3a543507c4bc3",
     "date": "2026-12-20"
   },
   "/p/starvie-black-titan-2026-padel-racket/": {
@@ -1832,8 +1828,8 @@
     "date": "2026-12-18"
   },
   "/p/joma-ultralight-mens-padel-shoes/": {
-    "hash": "69555a312d5b88adff1d",
-    "date": "2026-12-19"
+    "hash": "fc70eaf15bcfdbfc8314",
+    "date": "2026-12-20"
   },
   "/p/oxdog-ultimate-pro-smash-2026-padel-racket/": {
     "hash": "7768e7a8529079b81c7f",
@@ -1852,7 +1848,7 @@
     "date": "2026-12-17"
   },
   "/p/bullpadel-flow-legend-padel-racket/": {
-    "hash": "d588423340d956ee351d",
+    "hash": "10986b44bf7e57c4df53",
     "date": "2026-12-20"
   },
   "/p/nox-nerbo-mens-padel-shoes/": {
@@ -1864,7 +1860,7 @@
     "date": "2026-12-13"
   },
   "/p/wilson-optix-v2-power-red-padel-racket/": {
-    "hash": "17d4d6b4a0233a985ea0",
+    "hash": "88f46e2e6c831a401073",
     "date": "2026-12-20"
   },
   "/p/siux-fenix-pro-2026-black-padel-racket/": {
@@ -1876,7 +1872,7 @@
     "date": "2026-12-19"
   },
   "/p/babolat-alioth-pro-junior-padel-racket/": {
-    "hash": "de2c0f3d30614ba027d0",
+    "hash": "1440ccf883c0885bb14f",
     "date": "2026-12-20"
   },
   "/p/tecnifibre-bomba-soft-padel-racket/": {
@@ -1899,6 +1895,10 @@
     "hash": "2836c5615a06c0a20f40",
     "date": "2026-12-18"
   },
+  "/p/tecnifibre-bomba-speed-padel-racket/": {
+    "hash": "ebca534aade0341ca8a1",
+    "date": "2026-12-20"
+  },
   "/p/head-extreme-one-2026-padel-racket/": {
     "hash": "5127cee494f129519910",
     "date": "2026-12-13"
@@ -1918,10 +1918,6 @@
   "/p/adidas-arrow-hit-pro-edt-2026-padel-racket/": {
     "hash": "35dab2764631c9652193",
     "date": "2026-12-17"
-  },
-  "/p/adidas-drive-light-2026-padel-racket/": {
-    "hash": "c7b4a9a3042c418e24ca",
-    "date": "2026-12-18"
   },
   "/p/adidas-match-light-2026-padel-racket/": {
     "hash": "4fe85f90401af63ab75c",
@@ -2028,7 +2024,7 @@
     "date": "2026-12-17"
   },
   "/p/tecnifibre-curva-soft-padel-racket/": {
-    "hash": "cf0a6a5c10f0694b4bae",
+    "hash": "8ddabcd6cc01a46f6639",
     "date": "2026-12-20"
   },
   "/p/bullpadel-hack-04-hybrid-2025-padel-racket/": {
@@ -2100,11 +2096,11 @@
     "date": "2026-12-19"
   },
   "/p/wilson-blade-ls-v4-padel-racket/": {
-    "hash": "c4bd5ee38eb4d5448bdf",
+    "hash": "a207fd98db25e2fa207d",
     "date": "2026-12-20"
   },
   "/p/wilson-blade-v4-padel-racket/": {
-    "hash": "3c4a866264584f78cf89",
+    "hash": "929edfab96a2d3eade48",
     "date": "2026-12-20"
   },
   "/p/nox-ea10-ventus-attack-12k-xtrem-padel-racket/": {
@@ -2160,7 +2156,7 @@
     "date": "2026-12-18"
   },
   "/p/adidas-crazyquick-boost-womens-padel-shoes/": {
-    "hash": "c9c0f23d1cf1f6b966ab",
+    "hash": "d1214bb0ba25004506aa",
     "date": "2026-12-20"
   },
   "/p/head-coello-team-2025-padel-racket/": {
@@ -2179,13 +2175,13 @@
     "hash": "c504c1d7fc1f95cc55cb",
     "date": "2026-12-13"
   },
+  "/p/adidas-cross-it-team-control-light-2027-padel-racket/": {
+    "hash": "d80932b5dfff7e358784",
+    "date": "2026-12-20"
+  },
   "/p/asics-gel-challenger-15-womens-padel-shoes/": {
     "hash": "5624ba0bf47498a1e517",
     "date": "2026-12-19"
-  },
-  "/p/adidas-cross-it-team-control-light-2027-padel-racket/": {
-    "hash": "3ae0e914768f4ee7cc33",
-    "date": "2026-12-20"
   },
   "/p/babolat-jet-premura-3-sun-kissed-womens-padel-shoes/": {
     "hash": "ed62296e0c60ffeb1d0a",
@@ -2200,8 +2196,8 @@
     "date": "2026-12-20"
   },
   "/p/asics-sonicsmash-ff-womens-padel-shoes/": {
-    "hash": "c3564076f92e2833f330",
-    "date": "2026-12-19"
+    "hash": "a99340b5275d6b426971",
+    "date": "2026-12-20"
   },
   "/p/black-crown-hurricane-pro-4-0-padel-racket/": {
     "hash": "0b9247e97e58baec55f6",
@@ -2235,6 +2231,10 @@
     "hash": "96a758a25ef339460252",
     "date": "2026-12-13"
   },
+  "/p/adidas-drive-light-2026-padel-racket/": {
+    "hash": "ada689a7f7d60327f9bc",
+    "date": "2026-12-20"
+  },
   "/p/adidas-metalbone-reserve-edt-2026-padel-racket/": {
     "hash": "0070fcaeb8766068a93a",
     "date": "2026-12-18"
@@ -2264,8 +2264,8 @@
     "date": "2026-12-13"
   },
   "/p/nox-at10-genius-junior-2026-padel-racket/": {
-    "hash": "e73d04fe4511e1a968fa",
-    "date": "2026-12-19"
+    "hash": "2de943105a28afa1e245",
+    "date": "2026-12-20"
   },
   "/p/wilson-defy-pro-v1-se-2026-padel-racket/": {
     "hash": "ae14478f1f7934abe394",
@@ -2300,7 +2300,7 @@
     "date": "2026-12-17"
   },
   "/p/bullpadel-vertex-05-woman-cloud-padel-racket/": {
-    "hash": "9486d239388b1c183584",
+    "hash": "d7c424159ade5411be08",
     "date": "2026-12-20"
   },
   "/p/head-sprint-pro-4-0-womens-padel-shoes/": {
@@ -2719,10 +2719,6 @@
     "hash": "a257ff9ab0bd62297441",
     "date": "2026-12-18"
   },
-  "/p/dunlop-fx-team-2026-padel-racket/": {
-    "hash": "07ea8b4fd6fcdadaffea",
-    "date": "2026-12-18"
-  },
   "/p/wilson-optix-v2-lite-white-padel-racket/": {
     "hash": "89e88708f65ea026a07d",
     "date": "2026-12-17"
@@ -2816,7 +2812,7 @@
     "date": "2026-12-18"
   },
   "/p/starvie-triton-power-plus-padel-racket/": {
-    "hash": "7d4d9049f2a987f44e6a",
+    "hash": "bc28bfd741eb16e56cb7",
     "date": "2026-12-20"
   },
   "/p/asics-gel-challenger-15-l-e-mens-padel-shoes/": {
@@ -3192,8 +3188,8 @@
     "date": "2026-12-19"
   },
   "/p/asics-gel-resolution-x-mens-padel-shoes/": {
-    "hash": "df2b50308a825817bdac",
-    "date": "2026-12-19"
+    "hash": "1c2aa85a257a4b638ccc",
+    "date": "2026-12-20"
   },
   "/p/babolat-bl002-lamborghini-orange-2026-padel-racket/": {
     "hash": "a0db4cc9420ec3776ba2",
@@ -3424,7 +3420,7 @@
     "date": "2026-12-19"
   },
   "/p/bullpadel-neuron-02-padel-racket/": {
-    "hash": "443f2021af6ea6cddbd4",
+    "hash": "493b6333cc5a4174f0a4",
     "date": "2026-12-20"
   },
   "/p/head-extreme-motion-2024-padel-racket/": {
@@ -3436,7 +3432,7 @@
     "date": "2026-12-13"
   },
   "/p/starvie-raptor-plus-padel-racket/": {
-    "hash": "c0108348b2bf201dc0c9",
+    "hash": "84a1a0e5126c2a2d7c57",
     "date": "2026-12-20"
   },
   "/p/volt-1000-v5-padel-racket/": {
@@ -3712,8 +3708,8 @@
     "date": "2026-12-17"
   },
   "/p/siux-valkiria-pro-master-final-2026-padel-racket/": {
-    "hash": "4082593891a7a685b230",
-    "date": "2026-12-19"
+    "hash": "369c60177842898cd531",
+    "date": "2026-12-20"
   },
   "/p/wilson-defy-v1-se-2-padel-racket/": {
     "hash": "4e31a72f584a29a82b6b",
@@ -3932,8 +3928,8 @@
     "date": "2026-12-13"
   },
   "/p/joma-master-1000-2026-mens-padel-shoes/": {
-    "hash": "3aa924f57c1c613497e0",
-    "date": "2026-12-19"
+    "hash": "f4adb3065e0955901062",
+    "date": "2026-12-20"
   },
   "/p/joma-master-1000-2026-womens-padel-shoes/": {
     "hash": "9d891731ae44aca32797",
@@ -3962,6 +3958,10 @@
   "/p/cork-extreme-deus-ii-padel-racket/": {
     "hash": "a443dcc92c343da197d6",
     "date": "2026-12-13"
+  },
+  "/p/dunlop-fx-team-2026-padel-racket/": {
+    "hash": "562ea972c6782b5b3fbb",
+    "date": "2026-12-20"
   },
   "/p/endless-infinity-pro-womens-padel-shoes/": {
     "hash": "d63eb9bf2203c168235d",
@@ -4224,7 +4224,7 @@
     "date": "2026-12-17"
   },
   "/p/wilson-optix-v2-lite-padel-racket/": {
-    "hash": "ee8e847ac11ffc38f6c7",
+    "hash": "7ffd6de0ad1f29b69392",
     "date": "2026-12-20"
   },
   "/p/adidas-adipower-multiweight-control-3-4-2025-padel-racket/": {
@@ -4292,8 +4292,8 @@
     "date": "2026-12-17"
   },
   "/p/wilson-courtglide-2026-womens-padel-shoes/": {
-    "hash": "0071c40e9ec96f85c4f0",
-    "date": "2026-12-13"
+    "hash": "c28b3a8face0abbc91c9",
+    "date": "2026-12-20"
   },
   "/p/adidas-crazyquick-junior-padel-shoes/": {
     "hash": "a899a12d2ece117a3fbc",
@@ -4384,7 +4384,7 @@
     "date": "2026-12-17"
   },
   "/p/siux-fenix-elite-6-padel-racket/": {
-    "hash": "a7392c7115e315c62989",
+    "hash": "e4dd5d1ecf09f13963a4",
     "date": "2026-12-20"
   },
   "/p/adidas-arrow-hit-carbon-attack-2026-padel-racket/": {
@@ -4540,7 +4540,7 @@
     "date": "2026-12-17"
   },
   "/p/asics-solution-swift-ff-2-womens-padel-shoes/": {
-    "hash": "c780d1c476aa3aef97f7",
+    "hash": "d8f91b9fc748dcb4f0d3",
     "date": "2026-12-20"
   },
   "/p/babolat-counter-vertuo-2026-padel-racket/": {
@@ -4584,7 +4584,7 @@
     "date": "2026-12-13"
   },
   "/p/adidas-match-black-2026-padel-racket/": {
-    "hash": "e09e1c2a3226ef9f8c51",
+    "hash": "20dccba46bfb1f6dc649",
     "date": "2026-12-20"
   },
   "/p/asics-junior-gel-dedicate-8-gs-padel-shoes/": {
@@ -4932,23 +4932,23 @@
     "date": "2026-12-18"
   },
   "/deals/": {
-    "hash": "f5329a28d0718ebd154a",
+    "hash": "91e24d005943a91670c5",
     "date": "2026-12-20"
   },
   "/guides/": {
-    "hash": "b4cb630103a42c000df3",
+    "hash": "99325ef7409ea6310ba9",
     "date": "2026-12-20"
   },
   "/guides/how-to-choose-a-padel-racket/": {
-    "hash": "ede04ae3651464f41fb0",
+    "hash": "980ca3721074929224cf",
     "date": "2026-12-20"
   },
   "/guides/padel-racket-weight-and-elbow-guide/": {
-    "hash": "6961239aa1244a8c0001",
+    "hash": "44411f5a36ae0889a00f",
     "date": "2026-12-20"
   },
   "/guides/padel-shoes-sole-guide/": {
-    "hash": "454d707b1232c5f93133",
+    "hash": "3d8c34a2600b903f823e",
     "date": "2026-12-20"
   },
   "/stores/": {
