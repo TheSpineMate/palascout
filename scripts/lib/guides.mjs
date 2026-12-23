@@ -76,10 +76,16 @@ export function buildGuides(catalog, config) {
       readingMinutes: 5,
       shortSummary: 'Shapes, balance & 18K vs 12K vs 3K carbon',
       summary: 'Why buying a pro head-heavy diamond pala too early costs you points off the glass, and what 18K vs. 12K carbon really changes on court.',
+      faqs: [
+        ['Is a Round, Teardrop, or Diamond padel racket best for intermediates?', 'Most intermediate club players perform best with a Teardrop (Hybrid) racket (~26.2 cm balance), combining crisp volleys with a forgiving sweet spot off the back glass.'],
+        ['Is 18K carbon harder than 12K carbon in padel rackets?', 'Not always! For example, on NOX AT10 frames, the 12K face actually plays slightly stiffer and drier than the aluminized 18K Alum cloth. Always check both the carbon cloth and the EVA core density.'],
+        ['When should I choose a Diamond power pala?', 'Switch to a head-heavy Diamond frame (26.8+ cm balance) once you consistently hit clean overhead bandejas and viboras and have zero elbow soreness.']
+      ],
       bodyHtml: `
         <p class="guide-lead">
-          Nine out of ten club players lose more points rushing a defensive lob off the back glass than failing to smash a ball out by 3 meters. Picking the right pala starts with matching head shape and balance point to the shots you hit 80% of the match, not copying the stiffest pro frame on television.
+          Nine out of ten club players lose more points rushing a defensive lob off the back glass than failing to smash a ball out by 3 meters. Rotate our interactive 3D pala below to compare Round, Teardrop, and Diamond sweet spots alongside carbon weaves and EVA cores.
         </p>
+        <div data-guide-lab="padel-racket-3d"></div>
         ${totalModels > 0 ? `<p class="guide-stat-callout">Live catalog check: we currently track <strong>${totalModels} padel racket &amp; shoe models</strong> (${totalCompared} compared across 2+ independent merchants) across <strong>${storeCount} shops</strong>.</p>` : ''}
 
         <h2>1. Head Shape &amp; Sweet Spot: Round vs. Teardrop vs. Diamond</h2>
@@ -148,10 +154,16 @@ export function buildGuides(catalog, config) {
       readingMinutes: 5,
       shortSummary: 'Weight chart, overgrip math & elbow safety',
       summary: 'How a 365g bare factory weight quietly turns into 383g in your bag, and which foam cores protect sore elbows and shoulders.',
+      faqs: [
+        ['How much weight do overgrips and a head protector add to a padel racket?', 'One overgrip adds roughly 5 to 6 grams in the handle, and an adhesive top head protector adds 7 to 9 grams at the tip, pushing a 365g bare pala above 380g on court.'],
+        ['What padel racket weight is safest for tennis elbow?', 'Aim for a 345g to 360g bare frame with a low-to-medium balance (under 26.2 cm) and a Soft or Multi-EVA core, avoiding heavy top bumper tape.'],
+        ['Does cold winter weather make my padel racket feel harder?', 'Yes. Below 14 C, hard EVA foam stiffens noticeably and transmits more impact vibration into your forearm.']
+      ],
       bodyHtml: `
         <p class="guide-lead">
-          Unlike strung tennis rackets with tighter tolerances, molded padel palas leave the factory with a <strong>10 to 15 gram manufacturing window</strong> (typically stamped 360-375g). Understanding bare weight versus match-ready weight is the single best way to prevent lateral epicondylitis (padel elbow).
+          Unlike strung tennis rackets with tighter tolerances, molded padel palas leave the factory with a <strong>10 to 15 gram manufacturing window</strong>. Simulate your true match-ready weight, shifted balance, and elbow load below.
         </p>
+        <div data-guide-lab="padel-weight-elbow"></div>
 
         <h2>1. The Hidden +15g Math: Bare Pala vs. Match-Ready Weight</h2>
         <p>
@@ -219,10 +231,16 @@ export function buildGuides(catalog, config) {
       readingMinutes: 4,
       shortSummary: 'Clay espiga vs. Mondo curly turf & Vibram',
       summary: 'Why running sneakers roll ankles on glass rebounds, and how to match your outsole to sandy club turf versus modern low-sand Mondo courts.',
+      faqs: [
+        ['Should I buy Clay Herringbone or Mondo padel shoes?', 'Choose Clay Herringbone (Espiga) if your club courts have visible loose sand; choose Mondo / WPT hybrid soles with a forefoot pivot disc for modern low-sand indoor curly turf.'],
+        ['Can I wear running shoes to play padel?', 'No. Tall, narrow running foam rolls easily during sudden lateral stops and 180-degree glass turns, causing ankle sprains.'],
+        ['How should padel shoes fit at the toes?', 'Leave 4 to 5 mm (roughly half a size) ahead of your longest toe so hard braking toward the net does not bruise your toenails.']
+      ],
       bodyHtml: `
         <p class="guide-lead">
-          Wearing running sneakers on a padel court is the fastest route to a rolled ankle. Running midsoles stack soft foam high for straight-line heel strikes, whereas <a href="/padel-shoes/">dedicated padel shoes</a> (${escapeHtml(fmtStat(statsShoes))}) sit low to the turf with rigid lateral outriggers for 180-degree glass turns and split-steps.
+          Wearing running sneakers on a padel court is the fastest route to a rolled ankle. Compare Clay Herringbone, Mondo WPT, and Vibram outsoles in our 3D tread viewer and convert your EU / US / UK size below.
         </p>
+        <div data-guide-lab="padel-sole-3d"></div>
 
         <h2>1. Match Your Outsole to Your Local Club's Turf</h2>
         <p>

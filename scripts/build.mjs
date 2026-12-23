@@ -22,6 +22,14 @@ import {
   writeRedirectStubs,
   enforceUniqueIndexedTitles
 } from './lib/dedup-shield.mjs';
+import {
+  loadReviewsData,
+  computeScoutValueVerdict,
+  buildProductReviewSchema,
+  renderCommunitySection,
+  renderNewsletterBand,
+  renderPrivacyCommunitySection
+} from './lib/community.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(__dirname, '..');
@@ -593,6 +601,7 @@ function renderLayout({
   currentNav = '',
   todayDateStr,
   hasHeroImage = false,
+  hasGuideLab = false,
   bodyHtml
 }) {
   const cleanPath = normalizeUrlPath(urlPath);
@@ -665,7 +674,8 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="${fontsUrl}" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="${fontsUrl}"></noscript>
-  <link rel="stylesheet" href="/assets/style.css">${heroPreload}${ldScripts}
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/community.css">${hasGuideLab ? '\n  <link rel="stylesheet" href="/assets/guides-ui.css">' : ''}${heroPreload}${ldScripts}
   <script>window.__PS_RATES__=${escapeJsonForScript({ date: ratesData?.date || '', rates: ratesData?.rates || {} })};</script>
 </head>
 <body>
@@ -718,6 +728,8 @@ function renderLayout({
     </div>
   </div>
 
+  ${renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true })}
+
   <footer class="site-footer">
     <div class="container">
       <div class="affiliate-disclosure">
@@ -756,7 +768,8 @@ function renderLayout({
       </div>
     </div>
   </footer>
-  <script src="/assets/app.js" defer></script>${cfAnalyticsScript}
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/community.js" defer></script>${hasGuideLab ? '\n  <script src="/assets/guides-ui.js" defer></script>' : ''}${cfAnalyticsScript}
 </body>
 </html>
 `;
@@ -785,6 +798,7 @@ export function buildSite(options = {}) {
   const historyData = readJsonUtf8(path.join(dataDir, 'price-history.json'), { floorDate: config.historyFloorDate, products: {} });
   const storeStatusData = readJsonUtf8(path.join(dataDir, 'store-status.json'), { updatedAt: null, stores: {} });
   const prevLastmod = readJsonUtf8(path.join(dataDir, 'lastmod.json'), {});
+  const reviewsData = loadReviewsData(dataDir);
 
   const defaultCur = String(config.defaultCurrency || 'USD').toUpperCase();
   const cardOpts = (extra = {}) => ({ affiliatesMap, defaultCur, ratesData, ...extra });
@@ -803,6 +817,10 @@ export function buildSite(options = {}) {
 
   writeUtf8(path.join(outDir, 'assets', 'style.css'), compactCss(readUtf8(path.join(rootDir, 'src', 'style.css'))));
   writeUtf8(path.join(outDir, 'assets', 'app.js'), compactJs(readUtf8(path.join(rootDir, 'src', 'app.js'))));
+  writeUtf8(path.join(outDir, 'assets', 'community.css'), compactCss(readUtf8(path.join(rootDir, 'src', 'community.css'))));
+  writeUtf8(path.join(outDir, 'assets', 'community.js'), compactJs(readUtf8(path.join(rootDir, 'src', 'community.js'))));
+  writeUtf8(path.join(outDir, 'assets', 'guides-ui.css'), compactCss(readUtf8(path.join(rootDir, 'src', 'guides-ui.css'))));
+  writeUtf8(path.join(outDir, 'assets', 'guides-ui.js'), compactJs(readUtf8(path.join(rootDir, 'src', 'guides-ui.js'))));
   const heroPadelSrc = path.join(rootDir, 'src', 'hero-padel.jpg');
   const hasHeroImage = fs.existsSync(heroPadelSrc);
   if (hasHeroImage) {
@@ -1413,6 +1431,7 @@ export function buildSite(options = {}) {
       || /\b(pala|palas|raquette|raquettes|zapatillas|chaussures|para|con|una|del|las|los|por|este|esta|jugadores|potencia|equilibrio|avec|dans|pour|cette|une|sont|joueurs|puissance|voor|met|een|het|deze|spelers|schlager|schoenen|skor|och)\b/i.test(snippet)
       || !/\b(the|and|with|for|designed|engineered|built|players?|racket|shoes?)\b/i.test(snippet);
 
+    const prodReviews = reviewsData.products?.[p.slug] || null;
     const pJsonLd = [renderBreadcrumbJsonLd(config.siteUrl, crumbs)];
     if (isIndexable) {
       const liveOffersForLd = (p.offers || []).filter((o) => o.inStock).slice(0, 15).map((o) => ({
@@ -1431,6 +1450,7 @@ export function buildSite(options = {}) {
         brand: { '@type': 'Brand', name: p.brand },
         category: parentCat.name,
         url: buildCanonicalUrl(config.siteUrl, pPath),
+        ...buildProductReviewSchema(prodReviews),
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'USD',
@@ -1671,6 +1691,22 @@ export function buildSite(options = {}) {
         </section>
 
         ${renderGearDnaCard(p)}
+        ${renderCommunitySection({
+          siteId: 'palascout',
+          siteName: config.siteName,
+          slug: p.slug,
+          verdict: computeScoutValueVerdict({
+            minUsd: p.minPriceUsd,
+            maxUsd: p.maxPriceUsd,
+            savingPct: p.maxSameSpecSavingPct || 0,
+            retailSalePct: p.maxRetailSalePct || 0,
+            storeCount: p.inStockStoreCount,
+            low30dUsd: hist.low30dUsd,
+            has30dLow: hist.hasEnoughFor30dLow
+          }),
+          productReviews: prodReviews,
+          apiUrl: config.communityApiUrl || ''
+        })}
         ${!snippetLooksNonEnglish && snippet ? `<details class="store-desc-toggle"><summary>Store product details</summary><p>${escapeHtml(snippet)}${p.descriptionSnippet.length >= 355 ? '…' : ''}</p></details>` : ''}
 
         <section class="history-card">
@@ -1815,13 +1851,17 @@ export function buildSite(options = {}) {
       { name: 'Guides', path: '/guides/' },
       { name: g.title, path: g.path }
     ];
+    const gFaqHtml = Array.isArray(g.faqs) && g.faqs.length
+      ? `<section class="gl-faq-wrap"><h2>Frequently Asked Questions</h2>${g.faqs.map(([q, a]) => `<details class="gl-faq-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>`
+      : '';
     const gBody = `
       <div class="container">
         ${renderBreadcrumbsHtml(gCrumbs)}
         <article class="prose-card" style="margin-top:0.75rem">
-          <div style="font-size:0.78rem;font-weight:700;color:var(--emerald);text-transform:uppercase">${g.readingMinutes} Min Read · Padel Pro-Shop Guide</div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--emerald);text-transform:uppercase">${g.readingMinutes} Min Read · Interactive 3D Padel Guide</div>
           <h1 style="margin:0.35rem 0 1rem;font-size:clamp(1.5rem,2.6vw,2.05rem)">${escapeHtml(g.title)}</h1>
           ${g.bodyHtml}
+          ${gFaqHtml}
         </article>
       </div>`;
 
@@ -1850,6 +1890,14 @@ export function buildSite(options = {}) {
         }
       }
     };
+    const gJsonLd = [renderBreadcrumbJsonLd(config.siteUrl, gCrumbs), articleLd];
+    if (Array.isArray(g.faqs) && g.faqs.length) {
+      gJsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: g.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+      });
+    }
 
     registerPage(g.path, renderLayout({
       config,
@@ -1861,9 +1909,10 @@ export function buildSite(options = {}) {
       ogType: 'article',
       currentNav: '/guides/',
       todayDateStr,
-      jsonLdBlocks: [renderBreadcrumbJsonLd(config.siteUrl, gCrumbs), articleLd],
+      hasGuideLab: true,
+      jsonLdBlocks: gJsonLd,
       bodyHtml: gBody
-    }), true, JSON.stringify({ slug: g.slug, total: products.length, comp: comparedProducts.length }));
+    }), true, JSON.stringify({ slug: g.slug, v: 2, total: products.length, comp: comparedProducts.length }));
   }
 
   // =========================================================================
@@ -2030,6 +2079,8 @@ export function buildSite(options = {}) {
 
         <h2>When You Click Out to a Shop</h2>
         <p>Clicking "View deal" takes you to that retailer's website under their own privacy and cookie policy. If the link carries an affiliate parameter, the shop or its network may set a referral cookie on their domain to credit ${escapeHtml(config.siteName)} if you complete a purchase.</p>
+
+        ${renderPrivacyCommunitySection(config.siteName)}
 
         <h2 id="contact">Privacy Questions</h2>
         <p>Questions about this policy? Email <a href="mailto:${escapeHtml(contactEmail)}" style="color:var(--emerald);font-weight:800;text-decoration:underline">${escapeHtml(contactEmail)}</a>.</p>
