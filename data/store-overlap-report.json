@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T16:50:08.346Z",
-  "totalComparedProducts": 1096,
+  "generatedAt": "2026-12-24T21:25:03.933Z",
+  "totalComparedProducts": 1094,
   "stores": [
     {
       "storeId": "espritpadelshop",
@@ -12,8 +12,8 @@
       "type": "retailer",
       "merchantGroup": "espritpadelshop",
       "totalGear": 933,
-      "inStockGear": 864,
-      "participatesInComparisons": 455,
+      "inStockGear": 863,
+      "participatesInComparisons": 454,
       "uniqueComparisonsEnabled": 96,
       "bestPriceCount": 103
     },
@@ -27,10 +27,10 @@
       "type": "retailer",
       "merchantGroup": "padelmarket-group",
       "totalGear": 835,
-      "inStockGear": 809,
-      "participatesInComparisons": 387,
-      "uniqueComparisonsEnabled": 89,
-      "bestPriceCount": 70
+      "inStockGear": 810,
+      "participatesInComparisons": 388,
+      "uniqueComparisonsEnabled": 90,
+      "bestPriceCount": 71
     },
     {
       "storeId": "padelproshop",
@@ -42,10 +42,10 @@
       "type": "retailer",
       "merchantGroup": "padelproshop",
       "totalGear": 1029,
-      "inStockGear": 656,
-      "participatesInComparisons": 372,
+      "inStockGear": 654,
+      "participatesInComparisons": 371,
       "uniqueComparisonsEnabled": 77,
-      "bestPriceCount": 102
+      "bestPriceCount": 101
     },
     {
       "storeId": "padelkiwi",
@@ -57,8 +57,8 @@
       "type": "retailer",
       "merchantGroup": "padelkiwi",
       "totalGear": 437,
-      "inStockGear": 347,
-      "participatesInComparisons": 279,
+      "inStockGear": 345,
+      "participatesInComparisons": 278,
       "uniqueComparisonsEnabled": 35,
       "bestPriceCount": 72
     },
@@ -71,11 +71,11 @@
       "currency": "EUR",
       "type": "retailer",
       "merchantGroup": "padelpoint-eu",
-      "totalGear": 480,
-      "inStockGear": 480,
-      "participatesInComparisons": 261,
-      "uniqueComparisonsEnabled": 62,
-      "bestPriceCount": 98
+      "totalGear": 478,
+      "inStockGear": 478,
+      "participatesInComparisons": 259,
+      "uniqueComparisonsEnabled": 61,
+      "bestPriceCount": 97
     },
     {
       "storeId": "stockpadel",
@@ -222,10 +222,10 @@
       "type": "retailer",
       "merchantGroup": "padelcode-au",
       "totalGear": 226,
-      "inStockGear": 176,
-      "participatesInComparisons": 138,
-      "uniqueComparisonsEnabled": 13,
-      "bestPriceCount": 6
+      "inStockGear": 175,
+      "participatesInComparisons": 137,
+      "uniqueComparisonsEnabled": 12,
+      "bestPriceCount": 5
     },
     {
       "storeId": "expresspadel",
@@ -237,7 +237,7 @@
       "type": "retailer",
       "merchantGroup": "expresspadel",
       "totalGear": 259,
-      "inStockGear": 162,
+      "inStockGear": 161,
       "participatesInComparisons": 127,
       "uniqueComparisonsEnabled": 15,
       "bestPriceCount": 36
@@ -345,7 +345,7 @@
       "inStockGear": 118,
       "participatesInComparisons": 84,
       "uniqueComparisonsEnabled": 11,
-      "bestPriceCount": 11
+      "bestPriceCount": 12
     },
     {
       "storeId": "padelgear-ch",
@@ -387,7 +387,7 @@
       "type": "retailer",
       "merchantGroup": "padelgo-ca",
       "totalGear": 81,
-      "inStockGear": 79,
+      "inStockGear": 78,
       "participatesInComparisons": 71,
       "uniqueComparisonsEnabled": 6,
       "bestPriceCount": 6
@@ -753,21 +753,6 @@
       "bestPriceCount": 0
     },
     {
-      "storeId": "bullpadel-au",
-      "name": "Bullpadel Australia",
-      "domain": "bullpadel.com.au",
-      "country": "AU",
-      "zone": "au",
-      "currency": "AUD",
-      "type": "brand",
-      "merchantGroup": "bullpadel-au",
-      "totalGear": 16,
-      "inStockGear": 15,
-      "participatesInComparisons": 2,
-      "uniqueComparisonsEnabled": 2,
-      "bestPriceCount": 0
-    },
-    {
       "storeId": "dropshot",
       "name": "Drop Shot Official",
       "domain": "dropshotstore.com",
@@ -778,6 +763,21 @@
       "merchantGroup": "dropshot",
       "totalGear": 43,
       "inStockGear": 42,
+      "participatesInComparisons": 1,
+      "uniqueComparisonsEnabled": 1,
+      "bestPriceCount": 0
+    },
+    {
+      "storeId": "bullpadel-au",
+      "name": "Bullpadel Australia",
+      "domain": "bullpadel.com.au",
+      "country": "AU",
+      "zone": "au",
+      "currency": "AUD",
+      "type": "brand",
+      "merchantGroup": "bullpadel-au",
+      "totalGear": 16,
+      "inStockGear": 15,
       "participatesInComparisons": 1,
       "uniqueComparisonsEnabled": 1,
       "bestPriceCount": 0
