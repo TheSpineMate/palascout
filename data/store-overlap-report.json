@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T16:50:06.681Z",
+  "generatedAt": "2026-12-25T21:27:57.690Z",
   "totalComparedProducts": 1093,
   "stores": [
     {
@@ -27,10 +27,10 @@
       "type": "retailer",
       "merchantGroup": "padelmarket-group",
       "totalGear": 834,
-      "inStockGear": 810,
-      "participatesInComparisons": 388,
+      "inStockGear": 809,
+      "participatesInComparisons": 387,
       "uniqueComparisonsEnabled": 89,
-      "bestPriceCount": 70
+      "bestPriceCount": 69
     },
     {
       "storeId": "padelproshop",
@@ -42,8 +42,8 @@
       "type": "retailer",
       "merchantGroup": "padelproshop",
       "totalGear": 1029,
-      "inStockGear": 650,
-      "participatesInComparisons": 368,
+      "inStockGear": 647,
+      "participatesInComparisons": 366,
       "uniqueComparisonsEnabled": 75,
       "bestPriceCount": 98
     },
@@ -71,8 +71,8 @@
       "currency": "EUR",
       "type": "retailer",
       "merchantGroup": "padelpoint-eu",
-      "totalGear": 474,
-      "inStockGear": 474,
+      "totalGear": 473,
+      "inStockGear": 473,
       "participatesInComparisons": 257,
       "uniqueComparisonsEnabled": 60,
       "bestPriceCount": 94
@@ -102,7 +102,7 @@
       "type": "retailer",
       "merchantGroup": "justpadel-group",
       "totalGear": 725,
-      "inStockGear": 432,
+      "inStockGear": 431,
       "participatesInComparisons": 222,
       "uniqueComparisonsEnabled": 46,
       "bestPriceCount": 66
@@ -132,8 +132,8 @@
       "type": "retailer",
       "merchantGroup": "padelmarket-group",
       "totalGear": 427,
-      "inStockGear": 381,
-      "participatesInComparisons": 208,
+      "inStockGear": 380,
+      "participatesInComparisons": 207,
       "uniqueComparisonsEnabled": 27,
       "bestPriceCount": 20
     },
@@ -252,8 +252,8 @@
       "type": "retailer",
       "merchantGroup": "everythingpadel-group",
       "totalGear": 247,
-      "inStockGear": 149,
-      "participatesInComparisons": 123,
+      "inStockGear": 148,
+      "participatesInComparisons": 122,
       "uniqueComparisonsEnabled": 18,
       "bestPriceCount": 18
     },
@@ -297,7 +297,7 @@
       "type": "retailer",
       "merchantGroup": "padelhq-uk",
       "totalGear": 323,
-      "inStockGear": 135,
+      "inStockGear": 134,
       "participatesInComparisons": 108,
       "uniqueComparisonsEnabled": 5,
       "bestPriceCount": 13
@@ -615,7 +615,7 @@
       "inStockGear": 19,
       "participatesInComparisons": 19,
       "uniqueComparisonsEnabled": 1,
-      "bestPriceCount": 1
+      "bestPriceCount": 2
     },
     {
       "storeId": "racketnow",
