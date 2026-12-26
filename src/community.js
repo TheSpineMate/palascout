@@ -50,7 +50,18 @@
     } catch (_) {}
   }
 
+  function detectPreferredZone() {
+    try {
+      var globalZone = document.querySelector('[data-global-region], [data-global-zone], #zone-select');
+      if (globalZone && globalZone.value && /^(us|eu|uk|ca|au)$/.test(globalZone.value)) {
+        return globalZone.value;
+      }
+    } catch (_) {}
+    return '';
+  }
+
   function initNewsletters() {
+    var prefZone = detectPreferredZone();
     document.querySelectorAll('[data-newsletter-box]').forEach(function (box) {
       var form = box.querySelector('form');
       if (!form) return;
@@ -58,11 +69,14 @@
       var apiUrl = (box.getAttribute('data-api-url') || '').replace(/\/+$/, '');
       var statusEl = box.querySelector('[data-nl-status]');
       var btn = form.querySelector('button[type="submit"]');
+      var zoneSel = form.querySelector('select[name="zone"]');
+      if (zoneSel && prefZone && !zoneSel.value) {
+        zoneSel.value = prefZone;
+      }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var emailInp = form.querySelector('input[name="email"]');
-        var zoneSel = form.querySelector('select[name="zone"]');
         var hpInp = form.querySelector('input[name="website"]');
         var email = (emailInp ? emailInp.value : '').trim();
         var zone = zoneSel ? zoneSel.value : '';

@@ -14,6 +14,9 @@ const SVG_STAR_EMPTY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="no
 const SVG_STAR_FULL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>';
 const SVG_BOLT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
 const SVG_MAIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>';
+const SVG_BELL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const SVG_CUBE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
 
 export function loadReviewsData(dataDir) {
   const filePath = path.join(dataDir, 'reviews.json');
@@ -232,6 +235,7 @@ export function renderNewsletterBand({
   apiUrl = '',
   hasZones = true,
   inline = false,
+  variant = 'footer',
   containerClass = 'container'
 }) {
   const zoneSelectHtml = hasZones
@@ -245,25 +249,107 @@ export function renderNewsletterBand({
       </select>`
     : '';
 
+  // 1. Compact high-intent alert strip for the top of /deals/
+  if (variant === 'deals') {
+    return `
+    <section class="nl-band is-deals" aria-label="Weekly price drop alerts">
+      <div class="nl-card nl-card-deals" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
+        <div class="nl-deals-copy">
+          <div class="nl-kicker">${SVG_BELL} Friday Price Drop Alerts <span class="nl-pill-tag">Free</span></div>
+          <h2>Never miss a verified ${esc(sportLabel)} drop</h2>
+          <p>Top 5 in-stock markdowns, real photos, and multi-shop price gaps sent once every Friday.</p>
+        </div>
+        <div class="nl-form-wrap">
+          <form class="nl-form" novalidate>
+            <input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="nl-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address for weekly price drop alerts">
+            ${zoneSelectHtml}
+            <button type="submit" class="nl-btn">Get Friday Drops</button>
+          </form>
+          <div class="nl-status" data-nl-status aria-live="polite"></div>
+          <div class="nl-micro">Double opt-in · 1 email/week · 1-click unsubscribe · <a href="/privacy/">Privacy</a></div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // 2. Contextual post-3D-lab card inside /guides/*
+  if (variant === 'guide') {
+    return `
+    <aside class="nl-band is-guide" aria-label="Track weekly deals for your gear spec">
+      <div class="nl-card nl-card-guide" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
+        <div>
+          <div class="nl-kicker">${SVG_CUBE} 3D Lab Follow-Up · Friday Digest</div>
+          <h3>Dialed in your spec? Catch the next price drop.</h3>
+          <p>We scan specialist shops twice a day and send one clean Friday alert with verified ${esc(sportLabel)} drops plus new 2026-2027 models.</p>
+        </div>
+        <div class="nl-form-wrap">
+          <form class="nl-form" novalidate>
+            <input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="nl-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address for weekly spec drop alerts">
+            ${zoneSelectHtml}
+            <button type="submit" class="nl-btn">Track Weekly Drops</button>
+          </form>
+          <div class="nl-status" data-nl-status aria-live="polite"></div>
+          <div class="nl-micro">Double opt-in · Zero spam · Unsubscribe in 1 click · <a href="/privacy/">Privacy</a></div>
+        </div>
+      </div>
+    </aside>`;
+  }
+
+  // 3. High-contrast homepage spotlight band placed right after Biggest Price Drops
+  if (variant === 'home') {
+    return `
+    <section class="nl-band is-home" aria-label="Weekly newsletter signup">
+      <div class="${esc(containerClass)}">
+        <div class="nl-card nl-card-home" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
+          <div>
+            <div class="nl-kicker nl-kicker-light">${SVG_MAIL} ${esc(siteName)} Friday Digest <span class="nl-pill-live">Every Friday</span></div>
+            <h2>Get the 5 Biggest Verified Drops in Your Inbox</h2>
+            <p>Skip manual store checks. Every Friday our price bot sends the sharpest verified ${esc(sportLabel)} markdowns in stock plus new releases.</p>
+            <ul class="nl-perks nl-perks-dark">
+              <li>${SVG_CHECK} Verified low prices with crossed-out shop highs</li>
+              <li>${SVG_CHECK} New 2026-2027 models &amp; standout materials</li>
+              <li>${SVG_CHECK} 1 email/week max · Unsubscribe in 1 click</li>
+            </ul>
+          </div>
+          <div class="nl-form-wrap">
+            <form class="nl-form" novalidate>
+              <input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input class="nl-input" type="email" name="email" placeholder="Enter your email..." required autocomplete="email" aria-label="Email address for weekly digest">
+              ${zoneSelectHtml}
+              <button type="submit" class="nl-btn">Join Friday Drops</button>
+            </form>
+            <div class="nl-status" data-nl-status aria-live="polite"></div>
+            <div class="nl-micro nl-micro-dark">Double opt-in · Zero spam · Automated bot digest · <a href="/privacy/">Privacy policy</a></div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // 4. Default modernized editorial footer band
   const cardInner = `
     <div class="nl-card" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
       <div>
-        <div class="nl-kicker">${SVG_MAIL} Weekly Gear &amp; Price Drop Digest</div>
-        <h2>Get ${esc(siteName)}'s Top Weekly Drops</h2>
-        <p>One clean email every week: the biggest verified ${esc(sportLabel)} price drops in stock plus newly released models spotted across tracked shops.</p>
+        <div class="nl-kicker">${SVG_MAIL} Weekly Gear &amp; Price Drop Digest <span class="nl-pill-tag">Every Friday</span></div>
+        <h2>Get ${esc(siteName)}'s Top Verified Drops</h2>
+        <p>One clean Friday email: the 5 biggest in-stock ${esc(sportLabel)} price drops across tracked shops plus newly spotted models and materials.</p>
+        <ul class="nl-perks">
+          <li>${SVG_CHECK} Real product photos &amp; shop counts</li>
+          <li>${SVG_CHECK} New 2026-2027 releases</li>
+          <li>${SVG_CHECK} 1-click unsubscribe anytime</li>
+        </ul>
       </div>
-      <div>
+      <div class="nl-form-wrap">
         <form class="nl-form" novalidate>
           <input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input class="nl-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address for weekly newsletter">
           ${zoneSelectHtml}
-          <button type="submit" class="nl-btn">Join Weekly Drops</button>
+          <button type="submit" class="nl-btn">Get Friday Drops</button>
         </form>
         <div class="nl-status" data-nl-status aria-live="polite"></div>
-      </div>
-      <div class="nl-meta">
-        <span>Double opt-in · 1 email/week max · Unsubscribe in 1 click.</span>
-        <span>Zero spam · <a href="/privacy/" style="text-decoration:underline">Privacy policy</a></span>
+        <div class="nl-micro">Double opt-in · 1 email/week max · Zero spam · <a href="/privacy/">Privacy policy</a></div>
       </div>
     </div>`;
 
@@ -271,6 +357,20 @@ export function renderNewsletterBand({
     return `<section class="nl-band is-inline" aria-label="Weekly newsletter signup">${cardInner}</section>`;
   }
   return `<section class="nl-band" aria-label="Weekly newsletter signup"><div class="${esc(containerClass)}">${cardInner}</div></section>`;
+}
+
+/**
+ * Inserts a contextual newsletter card directly after the interactive 3D guide lab
+ * (and its immediate live-stat callout paragraph if present), or appends it safely.
+ */
+export function injectGuideNewsletter(bodyHtml, nlHtml) {
+  const src = String(bodyHtml || '');
+  if (!nlHtml) return src;
+  const reLabWithStat = /(<div\s+data-guide-lab="[^"]*"[^>]*><\/div>(?:\s*<p class="guide-stat-callout">[\s\S]*?<\/p>)?)/i;
+  if (reLabWithStat.test(src)) {
+    return src.replace(reLabWithStat, `$1\n${nlHtml}`);
+  }
+  return `${src}\n${nlHtml}`;
 }
 
 export function renderPrivacyCommunitySection(siteName) {
