@@ -367,10 +367,101 @@
     });
   }
 
+  function initOutboundClickTracker() {
+    var hostMap = {
+      'grapplescout.com': 'grapplescout',
+      'www.grapplescout.com': 'grapplescout',
+      'strikingscout.com': 'strikingscout',
+      'www.strikingscout.com': 'strikingscout',
+      'twigscout.com': 'twigscout',
+      'www.twigscout.com': 'twigscout',
+      'palascout.com': 'palascout',
+      'www.palascout.com': 'palascout',
+      'dinkproscout.com': 'dinkproscout',
+      'www.dinkproscout.com': 'dinkproscout',
+      'dingerscout.com': 'dingerscout',
+      'www.dingerscout.com': 'dingerscout'
+    };
+    var siteId = hostMap[window.location.hostname.toLowerCase()];
+    if (!siteId) return;
+
+    var apiEl = document.querySelector('[data-api-url]');
+    var apiUrl = ((apiEl && apiEl.getAttribute('data-api-url')) || 'https://scout-community.sunspineia.workers.dev').replace(/\/+$/, '');
+    if (!apiUrl) return;
+
+    var skipHosts = {
+      'github.com': 1,
+      'cloudflare.com': 1,
+      'www.cloudflare.com': 1,
+      'x.com': 1,
+      'twitter.com': 1,
+      'instagram.com': 1,
+      'reddit.com': 1,
+      'www.reddit.com': 1
+    };
+
+    function extractPageSlug() {
+      var p = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '');
+      if (!p) return 'home';
+      if (p.indexOf('p/') === 0) return p.slice(2).slice(0, 120);
+      return p.slice(0, 120);
+    }
+
+    function unwrapStoreHost(urlObj) {
+      var h = (urlObj.hostname || '').toLowerCase().replace(/^www\./, '');
+      if (h === 'awin1.com' || h.indexOf('avantlink.com') !== -1 || h.indexOf('adtraction.com') !== -1 || h.indexOf('sjv.io') !== -1) {
+        var inner = urlObj.searchParams.get('ued') || urlObj.searchParams.get('url') || urlObj.searchParams.get('u') || '';
+        if (inner) {
+          try {
+            return new URL(inner).hostname.toLowerCase().replace(/^www\./, '');
+          } catch (_) {}
+        }
+      }
+      return h;
+    }
+
+    function onLinkClick(ev) {
+      if (ev.type === 'auxclick' && ev.button !== 1) return;
+      var el = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!el) return;
+      var rawHref = el.getAttribute('href') || '';
+      if (!rawHref || rawHref.indexOf('http') !== 0) return;
+
+      var parsed;
+      try { parsed = new URL(rawHref); } catch (_) { return; }
+      var rawHost = (parsed.hostname || '').toLowerCase();
+      if (!rawHost || hostMap[rawHost] || skipHosts[rawHost]) return;
+
+      var storeHost = unwrapStoreHost(parsed);
+      if (!storeHost || hostMap[storeHost] || skipHosts[storeHost]) return;
+
+      var rel = (el.getAttribute('rel') || '').toLowerCase();
+      var isAff = (rel.indexOf('sponsored') !== -1 || /(awin1\.com|sca_ref=|snowball=|avantlink|adtraction|goaffpro|[?&](ref|aff|aff_id|irclickid)=)/i.test(rawHref)) ? 1 : 0;
+      var payload = JSON.stringify({
+        site: siteId,
+        store: storeHost,
+        slug: extractPageSlug(),
+        aff: isAff
+      });
+
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(apiUrl + '/api/click', payload);
+        } else {
+          fetch(apiUrl + '/api/click', { method: 'POST', body: payload, keepalive: true }).catch(function () {});
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener('click', onLinkClick, { passive: true });
+    document.addEventListener('auxclick', onLinkClick, { passive: true });
+  }
+
   function boot() {
     checkUrlNotice();
     initNewsletters();
     initCommunityWidgets();
+    initOutboundClickTracker();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
