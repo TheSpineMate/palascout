@@ -57,19 +57,19 @@
 .nl-card{
   border:1px solid var(--cm-bd);
   border-top:3px solid var(--cm-brand);
-  border-radius:18px;
+  border-radius:16px;
   background:#ffffff;
-  padding:24px 26px;
-  box-shadow:0 12px 32px rgba(18,19,36,0.06);
+  padding:24px;
+  box-shadow:0 10px 28px rgba(18,19,36,0.05);
   display:grid;
   grid-template-columns:minmax(250px,1.15fr) minmax(290px,1.2fr);
-  gap:22px;
+  gap:24px;
   align-items:center;
 }
 .nl-card-deals{
   border-top:1px solid var(--cm-bd);
   border-left:4px solid var(--cm-brand);
-  border-radius:14px;
+  border-radius:12px;
   background:linear-gradient(100deg,var(--cm-brand-soft) 0%,#ffffff 48%);
   padding:16px 20px;
   box-shadow:0 6px 20px rgba(18,19,36,0.04);
@@ -77,19 +77,19 @@
 }
 .nl-card-deals h2{
   font-size:clamp(1.02rem,1.6vw,1.18rem);
-  margin:0 0 3px;
+  margin:0 0 4px;
 }
-.nl-card-deals p{font-size:0.83rem}
+.nl-card-deals p{font-size:0.84rem}
 
 .nl-card-guide{
   border:1px solid var(--cm-bd);
   border-left:4px solid var(--cm-brand);
   border-top:1px solid var(--cm-bd);
-  border-radius:15px;
+  border-radius:12px;
   background:var(--cm-bg);
-  padding:18px 20px;
+  padding:16px 20px;
   box-shadow:none;
-  gap:18px;
+  gap:16px;
 }
 .nl-card-guide h3{
   font-size:clamp(1.05rem,1.8vw,1.22rem);
@@ -99,14 +99,12 @@
 .nl-card-home{
   border:1px solid #262b42;
   border-top:3px solid var(--cm-brand);
-  border-radius:20px;
+  border-radius:16px;
   background:linear-gradient(135deg,#121324 0%,#1a1f36 100%);
   color:#ffffff;
-  padding:28px 30px;
-  box-shadow:0 18px 42px rgba(18,19,36,0.16);
+  padding:24px 28px;
+  box-shadow:0 16px 36px rgba(18,19,36,0.14);
 }
-.nl-card-home h2{color:#ffffff}
-.nl-card-home p{color:#cbd5e1}
 .nl-card-home .nl-input,.nl-card-home .nl-select{
   background:#ffffff;
   border-color:rgba(255,255,255,0.22);
@@ -157,6 +155,8 @@
   line-height:1.22;
 }
 .nl-card p{margin:0;font-size:0.88rem;color:var(--cm-ink2);line-height:1.5}
+.nl-card.nl-card-home h2,.nl-card.nl-card-home h3{color:#ffffff}
+.nl-card.nl-card-home p{color:#cbd5e1}
 .nl-perks{
   list-style:none;
   margin:12px 0 0;
@@ -181,9 +181,10 @@
 .nl-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 .nl-input,.nl-select{
   height:44px;
+  line-height:normal;
   border:1px solid var(--cm-bd2);
-  border-radius:10px;
-  padding:0 13px;
+  border-radius:8px;
+  padding:0 12px;
   font-size:0.88rem;
   font-weight:500;
   color:var(--cm-ink);
@@ -197,7 +198,7 @@
   height:44px;
   padding:0 18px;
   border:none;
-  border-radius:10px;
+  border-radius:8px;
   background:var(--cm-brand);
   color:#ffffff;
   font-size:0.88rem;
@@ -229,21 +230,21 @@
 
 /* Product Page Scout Value Verdict & Community Ratings Card */
 .cm-section{
-  margin:1.5rem 0;
+  margin:24px 0;
   border:1px solid var(--cm-bd);
   border-radius:16px;
   background:#ffffff;
-  padding:20px 22px;
+  padding:20px 24px;
 }
 .cm-grid{
   display:grid;
   grid-template-columns:minmax(240px,1fr) minmax(280px,1.25fr);
-  gap:22px;
+  gap:24px;
   align-items:start;
 }
 .cm-verdict-box{
-  padding:16px 18px;
-  border-radius:14px;
+  padding:16px;
+  border-radius:12px;
   background:var(--cm-bg);
   border:1px solid var(--cm-bd);
 }
@@ -252,14 +253,14 @@
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
 .cm-score-ring{
   display:inline-flex;
   align-items:baseline;
   gap:2px;
   padding:6px 12px;
-  border-radius:12px;
+  border-radius:8px;
   background:var(--cm-ink);
   color:#ffffff;
   font-family:var(--font-heading,'Archivo',sans-serif);
@@ -310,9 +311,9 @@
   appearance:none;
   display:inline-flex;
   align-items:center;
-  gap:7px;
-  padding:8px 13px;
-  border-radius:999px;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:8px;
   border:1px solid var(--cm-bd2);
   background:#ffffff;
   color:var(--cm-ink);
@@ -367,8 +368,8 @@
 .cm-review-form input,.cm-review-form select,.cm-review-form textarea{
   width:100%;
   border:1px solid var(--cm-bd2);
-  border-radius:9px;
-  padding:9px 11px;
+  border-radius:8px;
+  padding:8px 12px;
   font-size:0.84rem;
   color:var(--cm-ink);
   background:#ffffff;
@@ -420,6 +421,21 @@
 }
 .cm-review-text{margin:0;font-size:0.86rem;color:var(--cm-ink2);line-height:1.5}
 .cm-stars-inline{display:inline-flex;align-items:center;gap:2px;color:#f59e0b;vertical-align:middle}
+/* Modern 4-column Footer & Guide Captions (kept in community.css to preserve <15KB core bundle) */
+.guide-caption{margin:8px 0 20px;font-size:0.8rem;font-weight:600;color:var(--cm-muted)}
+.footer-logo{font-size:1.18rem;margin-bottom:10px}
+.footer-logo img{width:26px;height:26px;border-radius:6px}
+.footer-tagline{margin:0 0 12px;font-size:0.84rem;line-height:1.5;color:var(--cm-ink2);max-width:290px}
+.footer-live-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:#ffffff;border:1px solid var(--cm-bd);font-size:0.74rem;font-weight:700;color:var(--cm-ink)}
+.footer-disclosure-line{padding:12px 16px;margin-bottom:16px;border-radius:8px;background:#ffffff;border:1px solid var(--cm-bd);font-size:0.79rem;line-height:1.5;color:var(--cm-ink2)}
+.footer-disclosure-line strong{color:var(--cm-ink)}
+.footer-disclosure-line a{color:var(--cm-brand);text-decoration:underline;font-weight:700}
+.filter-bar select{line-height:normal}
+.cm-empty-state{grid-column:1/-1;text-align:center;padding:32px 24px;border:1.5px dashed var(--cm-bd2);border-radius:16px;background:var(--cm-bg)}
+.cm-empty-state h3{margin:0 0 6px;font-family:var(--font-heading,'Archivo',sans-serif);font-size:1.05rem;font-weight:800;color:var(--cm-ink)}
+.cm-empty-state p{margin:0 0 16px;font-size:0.86rem;color:var(--cm-ink2)}
+.cm-empty-reset{height:38px;padding:0 16px;border-radius:8px;border:1.5px solid var(--cm-ink);background:var(--cm-ink);color:#ffffff;font-size:0.84rem;font-weight:700;cursor:pointer}
+.cm-empty-reset:hover{background:var(--cm-brand);border-color:var(--cm-brand)}
 @media (max-width:860px){
   .nl-card,.cm-grid{grid-template-columns:1fr}
 }

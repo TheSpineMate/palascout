@@ -228,6 +228,61 @@ export function renderCommunitySection({
     </section>`;
 }
 
+/**
+ * Computes strictly verified live deal statistics from in-stock catalog products
+ * to power factual, number-backed newsletter CTAs (zero invented numbers).
+ */
+export function computeNewsletterDealStats(products = []) {
+  const list = Array.isArray(products) ? products : [];
+  let maxSavePct = 0;
+  let maxSaveUsd = 0;
+  let dropCount = 0;
+  const brandScores = new Map();
+
+  for (const p of list) {
+    if (!p) continue;
+    const inStock = p.inStock !== undefined ? Boolean(p.inStock) : (Number(p.inStockStoreCount || p.storeCount || 0) > 0 || (Array.isArray(p.listings) && p.listings.some((l) => l && l.inStock)));
+    if (!inStock || p.oneSizeDeal || p.isJunior) continue;
+    const stores = Number(p.inStockStoreCount ?? p.storeCount ?? (Array.isArray(p.listings) ? p.listings.filter((l) => l && l.inStock).length : 0));
+    const isCompared = Boolean(p.isCompared) || stores >= 2;
+    if (!isCompared) continue;
+
+    const minUsd = Number(p.minPriceUsd ?? p.minUsd ?? 0);
+    const maxUsd = Number(p.maxPriceUsd ?? p.maxUsd ?? p.compareUsd ?? 0);
+    let pct = Math.max(
+      Number(p.maxSameSpecSavingPct || 0),
+      Number(p.maxRetailSalePct || 0),
+      Number(p.savingPct || 0),
+      Number(p.retailSalePct || 0),
+      Number(p.discountPct || 0),
+      Number(p.discount || 0)
+    );
+    if (pct <= 0 && minUsd > 0 && maxUsd > minUsd) {
+      pct = Math.round(((maxUsd - minUsd) / maxUsd) * 100);
+    }
+    const diffUsd = (minUsd > 0 && maxUsd > minUsd) ? Math.round(maxUsd - minUsd) : 0;
+
+    if (pct >= 10 && pct <= 88) {
+      if (pct > maxSavePct) maxSavePct = Math.round(pct);
+      if (diffUsd > maxSaveUsd && diffUsd <= 1200) maxSaveUsd = diffUsd;
+      if (pct >= 15) {
+        dropCount += 1;
+        const brand = String(p.brand || '').trim();
+        if (brand && brand.length >= 2 && brand.length <= 24) {
+          brandScores.set(brand, Math.max(brandScores.get(brand) || 0, pct));
+        }
+      }
+    }
+  }
+
+  const topBrands = [...brandScores.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([b]) => b);
+
+  return { maxSavePct, maxSaveUsd, dropCount, topBrands };
+}
+
 export function renderNewsletterBand({
   siteId,
   siteName,
@@ -236,8 +291,18 @@ export function renderNewsletterBand({
   hasZones = true,
   inline = false,
   variant = 'footer',
-  containerClass = 'container'
+  containerClass = 'container',
+  dealStats = null
 }) {
+  const pct = Number(dealStats?.maxSavePct || 0);
+  const usd = Number(dealStats?.maxSaveUsd || 0);
+  const brands = Array.isArray(dealStats?.topBrands) ? dealStats.topBrands.filter(Boolean).slice(0, 3) : [];
+  const hasLivePct = pct >= 10;
+  const brandsPhrase = brands.length >= 2
+    ? `${brands.slice(0, -1).join(', ')} & ${brands[brands.length - 1]}`
+    : (brands[0] || '');
+  const usdClause = usd >= 15 ? ` (up to $${usd} cheaper across shops)` : '';
+
   const zoneSelectHtml = hasZones
     ? `<select class="nl-select" name="zone" aria-label="Preferred shipping zone">
         <option value="">All Zones</option>
@@ -251,13 +316,19 @@ export function renderNewsletterBand({
 
   // 1. Compact high-intent alert strip for the top of /deals/
   if (variant === 'deals') {
+    const dealsTitle = hasLivePct
+      ? `Stop overpaying: up to ${pct}% off verified this week`
+      : `Never miss a verified ${sportLabel} drop`;
+    const dealsSub = brandsPhrase
+      ? `Top 5 in-stock markdowns on ${brandsPhrase} and more${usdClause}, sent once every Friday.`
+      : `Top 5 in-stock markdowns, real photos, and multi-shop price gaps sent once every Friday.`;
     return `
     <section class="nl-band is-deals" aria-label="Weekly price drop alerts">
       <div class="nl-card nl-card-deals" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
         <div class="nl-deals-copy">
           <div class="nl-kicker">${SVG_BELL} Friday Price Drop Alerts <span class="nl-pill-tag">Free</span></div>
-          <h2>Never miss a verified ${esc(sportLabel)} drop</h2>
-          <p>Top 5 in-stock markdowns, real photos, and multi-shop price gaps sent once every Friday.</p>
+          <h2>${esc(dealsTitle)}</h2>
+          <p>${esc(dealsSub)}</p>
         </div>
         <div class="nl-form-wrap">
           <form class="nl-form" novalidate>
@@ -267,7 +338,7 @@ export function renderNewsletterBand({
             <button type="submit" class="nl-btn">Get Friday Drops</button>
           </form>
           <div class="nl-status" data-nl-status aria-live="polite"></div>
-          <div class="nl-micro">Double opt-in · 1 email/week · 1-click unsubscribe · <a href="/privacy/">Privacy</a></div>
+          <div class="nl-micro">1 email/week · 1-click unsubscribe · <a href="/privacy/">Privacy</a></div>
         </div>
       </div>
     </section>`;
@@ -275,12 +346,15 @@ export function renderNewsletterBand({
 
   // 2. Contextual post-3D-lab card inside /guides/*
   if (variant === 'guide') {
+    const guideTitle = hasLivePct
+      ? `Dialed in your spec? Catch up to ${pct}% drops.`
+      : `Dialed in your spec? Catch the next price drop.`;
     return `
     <aside class="nl-band is-guide" aria-label="Track weekly deals for your gear spec">
       <div class="nl-card nl-card-guide" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
         <div>
           <div class="nl-kicker">${SVG_CUBE} 3D Lab Follow-Up · Friday Digest</div>
-          <h3>Dialed in your spec? Catch the next price drop.</h3>
+          <h3>${esc(guideTitle)}</h3>
           <p>We scan specialist shops twice a day and send one clean Friday alert with verified ${esc(sportLabel)} drops plus new 2026-2027 models.</p>
         </div>
         <div class="nl-form-wrap">
@@ -291,7 +365,7 @@ export function renderNewsletterBand({
             <button type="submit" class="nl-btn">Track Weekly Drops</button>
           </form>
           <div class="nl-status" data-nl-status aria-live="polite"></div>
-          <div class="nl-micro">Double opt-in · Zero spam · Unsubscribe in 1 click · <a href="/privacy/">Privacy</a></div>
+          <div class="nl-micro">1 email/week · Zero spam · <a href="/privacy/">Privacy</a></div>
         </div>
       </div>
     </aside>`;
@@ -299,18 +373,24 @@ export function renderNewsletterBand({
 
   // 3. High-contrast homepage spotlight band placed right after Biggest Price Drops
   if (variant === 'home') {
+    const homeTitle = hasLivePct
+      ? `Up to ${pct}% Off This Week: Get the 5 Biggest Drops`
+      : `Get the 5 Biggest Verified Drops in Your Inbox`;
+    const homeSub = brandsPhrase
+      ? `Live markdowns on ${brandsPhrase}${usdClause}. Skip manual store checks with one clean Friday digest of verified in-stock ${sportLabel} deals.`
+      : `Skip manual store checks. Every Friday our price bot sends the sharpest verified ${sportLabel} markdowns in stock plus new releases.`;
     return `
     <section class="nl-band is-home" aria-label="Weekly newsletter signup">
       <div class="${esc(containerClass)}">
         <div class="nl-card nl-card-home" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
           <div>
             <div class="nl-kicker nl-kicker-light">${SVG_MAIL} ${esc(siteName)} Friday Digest <span class="nl-pill-live">Every Friday</span></div>
-            <h2>Get the 5 Biggest Verified Drops in Your Inbox</h2>
-            <p>Skip manual store checks. Every Friday our price bot sends the sharpest verified ${esc(sportLabel)} markdowns in stock plus new releases.</p>
+            <h2>${esc(homeTitle)}</h2>
+            <p>${esc(homeSub)}</p>
             <ul class="nl-perks nl-perks-dark">
-              <li>${SVG_CHECK} Verified low prices with crossed-out shop highs</li>
-              <li>${SVG_CHECK} New 2026-2027 models &amp; standout materials</li>
-              <li>${SVG_CHECK} 1 email/week max · Unsubscribe in 1 click</li>
+              <li>${SVG_CHECK} Verified in-stock lows</li>
+              <li>${SVG_CHECK} New 2026-2027 releases</li>
+              <li>${SVG_CHECK} 1 email/week · 1-click opt-out</li>
             </ul>
           </div>
           <div class="nl-form-wrap">
@@ -318,10 +398,10 @@ export function renderNewsletterBand({
               <input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
               <input class="nl-input" type="email" name="email" placeholder="Enter your email..." required autocomplete="email" aria-label="Email address for weekly digest">
               ${zoneSelectHtml}
-              <button type="submit" class="nl-btn">Join Friday Drops</button>
+              <button type="submit" class="nl-btn">Get Friday Drops</button>
             </form>
             <div class="nl-status" data-nl-status aria-live="polite"></div>
-            <div class="nl-micro nl-micro-dark">Double opt-in · Zero spam · Automated bot digest · <a href="/privacy/">Privacy policy</a></div>
+            <div class="nl-micro nl-micro-dark">Double opt-in · Zero spam · <a href="/privacy/">Privacy policy</a></div>
           </div>
         </div>
       </div>
@@ -329,17 +409,18 @@ export function renderNewsletterBand({
   }
 
   // 4. Default modernized editorial footer band
+  const footerTitle = hasLivePct
+    ? `Up to ${pct}% off verified: get ${siteName}'s Friday top 5`
+    : `Get ${siteName}'s Top Verified Drops`;
+  const footerSub = brandsPhrase
+    ? `One clean Friday email: the 5 sharpest in-stock ${sportLabel} drops (${brandsPhrase}${usdClause}) plus new models.`
+    : `One clean Friday email: the 5 biggest in-stock ${sportLabel} price drops across tracked shops plus newly spotted models.`;
   const cardInner = `
     <div class="nl-card" data-newsletter-box data-site-id="${esc(siteId)}" data-api-url="${esc(apiUrl)}">
       <div>
-        <div class="nl-kicker">${SVG_MAIL} Weekly Gear &amp; Price Drop Digest <span class="nl-pill-tag">Every Friday</span></div>
-        <h2>Get ${esc(siteName)}'s Top Verified Drops</h2>
-        <p>One clean Friday email: the 5 biggest in-stock ${esc(sportLabel)} price drops across tracked shops plus newly spotted models and materials.</p>
-        <ul class="nl-perks">
-          <li>${SVG_CHECK} Real product photos &amp; shop counts</li>
-          <li>${SVG_CHECK} New 2026-2027 releases</li>
-          <li>${SVG_CHECK} 1-click unsubscribe anytime</li>
-        </ul>
+        <div class="nl-kicker">${SVG_MAIL} Weekly Price Drop Digest <span class="nl-pill-tag">Every Friday</span></div>
+        <h2>${esc(footerTitle)}</h2>
+        <p>${esc(footerSub)}</p>
       </div>
       <div class="nl-form-wrap">
         <form class="nl-form" novalidate>
@@ -349,7 +430,7 @@ export function renderNewsletterBand({
           <button type="submit" class="nl-btn">Get Friday Drops</button>
         </form>
         <div class="nl-status" data-nl-status aria-live="polite"></div>
-        <div class="nl-micro">Double opt-in · 1 email/week max · Zero spam · <a href="/privacy/">Privacy policy</a></div>
+        <div class="nl-micro">Double opt-in · 1 email/week · 1-click unsubscribe · <a href="/privacy/">Privacy</a></div>
       </div>
     </div>`;
 

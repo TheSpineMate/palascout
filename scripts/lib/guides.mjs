@@ -127,6 +127,7 @@ export function buildGuides(catalog, config) {
             </tbody>
           </table>
         </div>
+        <p class="guide-caption">Live catalog check: prices and availability verified twice daily across ${storeCount} specialist shops on ${config.siteName}.</p>
 
         <h2>2. Face Fibers Decoded: Fiberglass vs. 3K vs. 12K vs. 18K Carbon</h2>
         <p>
@@ -212,6 +213,7 @@ export function buildGuides(catalog, config) {
             </tbody>
           </table>
         </div>
+        <p class="guide-caption">Live catalog check: prices and availability verified twice daily across ${storeCount} specialist shops on ${config.siteName}.</p>
 
         <h2>3. Three Rules That Stop Padel Elbow Cold</h2>
         <ol>
@@ -278,6 +280,7 @@ export function buildGuides(catalog, config) {
             </tbody>
           </table>
         </div>
+        <p class="guide-caption">Live catalog check: prices and availability verified twice daily across ${storeCount} specialist shops on ${config.siteName}.</p>
 
         <h2>2. Why Pure Clay Soles Can Feel Too Sticky on New Indoor Courts</h2>
         <p>

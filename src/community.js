@@ -436,7 +436,7 @@
       if (!storeHost || hostMap[storeHost] || skipHosts[storeHost]) return;
 
       var rel = (el.getAttribute('rel') || '').toLowerCase();
-      var isAff = (rel.indexOf('sponsored') !== -1 || /(awin1\.com|sca_ref=|snowball=|avantlink|adtraction|goaffpro|[?&](ref|aff|aff_id|irclickid)=)/i.test(rawHref)) ? 1 : 0;
+      var isAff = (rel.indexOf('sponsored') !== -1 || /(awin1\.com|sca_ref=|bg_ref=|snowball=|avantlink|adtraction|goaffpro|[?&](ref|aff|aff_id|irclickid)=)/i.test(rawHref)) ? 1 : 0;
       var payload = JSON.stringify({
         site: siteId,
         store: storeHost,
@@ -457,11 +457,61 @@
     document.addEventListener('auxclick', onLinkClick, { passive: true });
   }
 
+  function initEmptyFilterState() {
+    var bar = document.querySelector('.filter-bar');
+    var grid = document.querySelector('.product-grid');
+    if (!bar || !grid) return;
+
+    var emptyEl = null;
+    function syncEmpty() {
+      var cards = grid.querySelectorAll('.product-card');
+      if (!cards.length) return;
+      var visible = 0;
+      for (var i = 0; i < cards.length; i++) {
+        if (!cards[i].hidden && cards[i].style.display !== 'none') visible++;
+      }
+      if (visible === 0) {
+        if (!emptyEl) {
+          emptyEl = document.createElement('div');
+          emptyEl.className = 'cm-empty-state';
+          emptyEl.setAttribute('role', 'status');
+          emptyEl.innerHTML = '<h3>No matching models found</h3><p>Try widening your price cap, brand, or size filter.</p><button type="button" class="cm-empty-reset">Reset filters</button>';
+          emptyEl.querySelector('.cm-empty-reset').addEventListener('click', function () {
+            bar.querySelectorAll('input[type="search"], input[type="text"]').forEach(function (inp) {
+              inp.value = '';
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+            bar.querySelectorAll('select').forEach(function (sel) {
+              sel.selectedIndex = 0;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            bar.querySelectorAll('input[type="checkbox"]').forEach(function (chk) {
+              if (chk.checked) {
+                chk.checked = false;
+                chk.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            });
+            setTimeout(syncEmpty, 20);
+          });
+          grid.appendChild(emptyEl);
+        }
+        emptyEl.hidden = false;
+      } else if (emptyEl) {
+        emptyEl.hidden = true;
+      }
+    }
+
+    bar.addEventListener('input', function () { setTimeout(syncEmpty, 15); });
+    bar.addEventListener('change', function () { setTimeout(syncEmpty, 15); });
+    setTimeout(syncEmpty, 60);
+  }
+
   function boot() {
     checkUrlNotice();
     initNewsletters();
     initCommunityWidgets();
     initOutboundClickTracker();
+    initEmptyFilterState();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

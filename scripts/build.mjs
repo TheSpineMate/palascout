@@ -25,6 +25,7 @@ import {
 import {
   loadReviewsData,
   computeScoutValueVerdict,
+  computeNewsletterDealStats,
   buildProductReviewSchema,
   renderCommunitySection,
   renderNewsletterBand,
@@ -730,14 +731,16 @@ function renderLayout({
     </div>
   </div>
 
-  ${urlPath === '/' ? '' : renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true })}
+  ${(cleanPath === '/' || cleanPath === '/deals/' || (cleanPath.startsWith('/guides/') && cleanPath !== '/guides/')) ? '' : renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, dealStats: config._dealStats })}
 
   <footer class="site-footer">
     <div class="container">
-      <div class="affiliate-disclosure">
-        <strong>Reader-Supported:</strong> When you click a "View deal" link and buy from a padel shop, we may earn a small commission at zero extra cost to you. Commissions <strong>never</strong> change how prices are sorted. Lowest in-stock price always ranks #1. <a href="/about/#how-we-make-money">How we make money</a> · <a href="/privacy/">Zero-cookie privacy</a>.
-      </div>
       <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <a href="/" class="brand-logo footer-logo"><img src="/logo.png" alt="${escapeHtml(config.siteName)} logo" width="26" height="26"><span>Pala<em>Scout</em></span></a>
+          <p class="footer-tagline">Independent padel racket &amp; shoe price comparison across specialist shops.</p>
+          <div class="footer-live-pill"><span class="live-dot" aria-hidden="true"></span>Checked 2x daily${config._liveStores ? ` · ${config._liveStores} stores` : ''}${config._liveBrands ? ` · ${config._liveBrands} brands` : ''}</div>
+        </div>
         <div class="footer-col">
           <h4>Padel Categories</h4>
           <ul>
@@ -764,6 +767,7 @@ function renderLayout({
           </ul>
         </div>
       </div>
+      <div class="footer-disclosure-line"><strong>Reader-Supported:</strong> When you click a "View deal" link and buy from a padel shop, we may earn a small commission at zero extra cost to you. Commissions <strong>never</strong> change how prices are sorted. Lowest in-stock price always ranks #1. <a href="/about/#how-we-make-money">How we make money</a> · <a href="/privacy/">Zero-cookie privacy</a>.</div>
       <div class="footer-bottom">
         <span>&copy; ${config.year} ${escapeHtml(config.siteName)}. Independent padel racket &amp; padel shoe price comparison.</span>
         <span>Prices checked <time datetime="${escapeHtml(buildDateStr)}" data-build-date="${escapeHtml(buildDateStr)}">${escapeHtml(buildDateStr)}</time> · ECB FX (${escapeHtml(ratesData?.date || 'latest')})</span>
@@ -886,6 +890,10 @@ export function buildSite(options = {}) {
     };
   }).sort((a, b) => b.comparedCount - a.comparedCount || b.totalCount - a.totalCount || a.name.localeCompare(b.name));
   const indexableBrandsSet = new Set(brandPages.filter((b) => b.isIndexable).map((b) => b.slug));
+  const nlDealStats = computeNewsletterDealStats(products);
+  config._dealStats = nlDealStats;
+  config._liveStores = totalStoresCount;
+  config._liveBrands = brandPages.length;
 
   const dealsProducts = products
     .filter((p) => p.inStock && (p.maxSameSpecSavingPct >= 8 || p.maxRetailSalePct >= 10))
@@ -1059,7 +1067,7 @@ export function buildSite(options = {}) {
       </div>
     </section>` : ''}
 
-    ${renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, variant: 'home' })}
+    ${renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, variant: 'home', dealStats: nlDealStats })}
 
     <section class="minimal-steps" aria-label="How PalaScout works">
       <div class="container">
@@ -1795,7 +1803,7 @@ export function buildSite(options = {}) {
         <h1>Live Padel Racket &amp; Shoe Deals</h1>
         ${renderStatPills(dealsProducts.length, dealsComparedCount, dealsMinUsd)}
       </div>
-      ${renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, variant: 'deals' })}
+      ${renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, variant: 'deals', dealStats: nlDealStats })}
       ${renderFilterBar(dealsProducts)}
       ${dealsProducts.length > 0
         ? `<div class="product-grid" data-product-grid>${dealsProducts.map((p, idx) => renderProductCard(p, cardOpts({ priority: idx < 2 }))).join('')}</div>`
@@ -1876,7 +1884,7 @@ export function buildSite(options = {}) {
         <article class="prose-card" style="margin-top:0.75rem">
           <div style="font-size:0.78rem;font-weight:700;color:var(--emerald);text-transform:uppercase">${g.readingMinutes} Min Read · Interactive 3D Padel Guide</div>
           <h1 style="margin:0.35rem 0 1rem;font-size:clamp(1.5rem,2.6vw,2.05rem)">${escapeHtml(g.title)}</h1>
-          ${injectGuideNewsletter(g.bodyHtml, renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, variant: 'guide' }))}
+          ${injectGuideNewsletter(g.bodyHtml, renderNewsletterBand({ siteId: 'palascout', siteName: config.siteName, sportLabel: 'padel racket and shoe', apiUrl: config.communityApiUrl || '', hasZones: true, variant: 'guide', dealStats: nlDealStats }))}
           ${renderGuideTierHub({ currentSlug: g.slug, allGuides: guides, categories: config.categories, collections, topBrands: brandPages, chipStyle: 'pill' })}
           ${gFaqHtml}
         </article>
