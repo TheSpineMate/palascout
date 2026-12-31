@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T22:17:54.907Z",
-  "totalComparedProducts": 1066,
+  "generatedAt": "2026-12-31T04:50:06.734Z",
+  "totalComparedProducts": 1064,
   "stores": [
     {
       "storeId": "espritpadelshop",
@@ -12,10 +12,10 @@
       "type": "retailer",
       "merchantGroup": "espritpadelshop",
       "totalGear": 916,
-      "inStockGear": 859,
-      "participatesInComparisons": 449,
-      "uniqueComparisonsEnabled": 93,
-      "bestPriceCount": 100
+      "inStockGear": 858,
+      "participatesInComparisons": 447,
+      "uniqueComparisonsEnabled": 92,
+      "bestPriceCount": 98
     },
     {
       "storeId": "padelmarket-eu",
@@ -26,11 +26,11 @@
       "currency": "EUR",
       "type": "retailer",
       "merchantGroup": "padelmarket-group",
-      "totalGear": 828,
-      "inStockGear": 802,
-      "participatesInComparisons": 383,
-      "uniqueComparisonsEnabled": 93,
-      "bestPriceCount": 84
+      "totalGear": 825,
+      "inStockGear": 803,
+      "participatesInComparisons": 384,
+      "uniqueComparisonsEnabled": 94,
+      "bestPriceCount": 86
     },
     {
       "storeId": "padelproshop",
@@ -42,8 +42,8 @@
       "type": "retailer",
       "merchantGroup": "padelproshop",
       "totalGear": 1040,
-      "inStockGear": 658,
-      "participatesInComparisons": 371,
+      "inStockGear": 654,
+      "participatesInComparisons": 368,
       "uniqueComparisonsEnabled": 78,
       "bestPriceCount": 91
     },
@@ -86,11 +86,11 @@
       "currency": "EUR",
       "type": "retailer",
       "merchantGroup": "padelpoint-eu",
-      "totalGear": 473,
-      "inStockGear": 473,
-      "participatesInComparisons": 251,
-      "uniqueComparisonsEnabled": 58,
-      "bestPriceCount": 94
+      "totalGear": 477,
+      "inStockGear": 477,
+      "participatesInComparisons": 254,
+      "uniqueComparisonsEnabled": 59,
+      "bestPriceCount": 96
     },
     {
       "storeId": "justpadel-eu",
@@ -104,7 +104,7 @@
       "totalGear": 725,
       "inStockGear": 446,
       "participatesInComparisons": 236,
-      "uniqueComparisonsEnabled": 45,
+      "uniqueComparisonsEnabled": 46,
       "bestPriceCount": 69
     },
     {
@@ -118,9 +118,9 @@
       "merchantGroup": "ongoal",
       "totalGear": 1542,
       "inStockGear": 391,
-      "participatesInComparisons": 208,
+      "participatesInComparisons": 207,
       "uniqueComparisonsEnabled": 37,
-      "bestPriceCount": 49
+      "bestPriceCount": 48
     },
     {
       "storeId": "padelmarket-us",
@@ -132,10 +132,10 @@
       "type": "retailer",
       "merchantGroup": "padelmarket-group",
       "totalGear": 417,
-      "inStockGear": 369,
-      "participatesInComparisons": 202,
-      "uniqueComparisonsEnabled": 26,
-      "bestPriceCount": 15
+      "inStockGear": 372,
+      "participatesInComparisons": 204,
+      "uniqueComparisonsEnabled": 27,
+      "bestPriceCount": 16
     },
     {
       "storeId": "allthingspadel",
@@ -149,7 +149,7 @@
       "totalGear": 346,
       "inStockGear": 252,
       "participatesInComparisons": 188,
-      "uniqueComparisonsEnabled": 20,
+      "uniqueComparisonsEnabled": 21,
       "bestPriceCount": 24
     },
     {
@@ -178,8 +178,8 @@
       "merchantGroup": "padelwebshop",
       "totalGear": 397,
       "inStockGear": 199,
-      "participatesInComparisons": 156,
-      "uniqueComparisonsEnabled": 30,
+      "participatesInComparisons": 157,
+      "uniqueComparisonsEnabled": 32,
       "bestPriceCount": 17
     },
     {
@@ -195,22 +195,7 @@
       "inStockGear": 197,
       "participatesInComparisons": 147,
       "uniqueComparisonsEnabled": 17,
-      "bestPriceCount": 66
-    },
-    {
-      "storeId": "padelusa",
-      "name": "Padel USA",
-      "domain": "padelusa.com",
-      "country": "US",
-      "zone": "us",
-      "currency": "USD",
-      "type": "retailer",
-      "merchantGroup": "padelusa",
-      "totalGear": 310,
-      "inStockGear": 155,
-      "participatesInComparisons": 143,
-      "uniqueComparisonsEnabled": 4,
-      "bestPriceCount": 6
+      "bestPriceCount": 64
     },
     {
       "storeId": "padelcode-au",
@@ -224,7 +209,7 @@
       "totalGear": 226,
       "inStockGear": 172,
       "participatesInComparisons": 135,
-      "uniqueComparisonsEnabled": 11,
+      "uniqueComparisonsEnabled": 12,
       "bestPriceCount": 4
     },
     {
@@ -314,7 +299,7 @@
       "totalGear": 170,
       "inStockGear": 149,
       "participatesInComparisons": 102,
-      "uniqueComparisonsEnabled": 23,
+      "uniqueComparisonsEnabled": 22,
       "bestPriceCount": 3
     },
     {
@@ -329,8 +314,8 @@
       "totalGear": 144,
       "inStockGear": 115,
       "participatesInComparisons": 92,
-      "uniqueComparisonsEnabled": 12,
-      "bestPriceCount": 13
+      "uniqueComparisonsEnabled": 14,
+      "bestPriceCount": 14
     },
     {
       "storeId": "ninepadel",
@@ -343,9 +328,9 @@
       "merchantGroup": "ninepadel",
       "totalGear": 208,
       "inStockGear": 112,
-      "participatesInComparisons": 87,
-      "uniqueComparisonsEnabled": 10,
-      "bestPriceCount": 5
+      "participatesInComparisons": 86,
+      "uniqueComparisonsEnabled": 9,
+      "bestPriceCount": 4
     },
     {
       "storeId": "padelpatron",
@@ -374,8 +359,8 @@
       "totalGear": 82,
       "inStockGear": 81,
       "participatesInComparisons": 72,
-      "uniqueComparisonsEnabled": 4,
-      "bestPriceCount": 6
+      "uniqueComparisonsEnabled": 3,
+      "bestPriceCount": 4
     },
     {
       "storeId": "lovepadel-ie",
@@ -401,10 +386,10 @@
       "currency": "USD",
       "type": "retailer",
       "merchantGroup": "casaspadel",
-      "totalGear": 177,
+      "totalGear": 174,
       "inStockGear": 88,
       "participatesInComparisons": 64,
-      "uniqueComparisonsEnabled": 20,
+      "uniqueComparisonsEnabled": 25,
       "bestPriceCount": 14
     },
     {
@@ -417,8 +402,8 @@
       "type": "retailer",
       "merchantGroup": "padelracket-au",
       "totalGear": 481,
-      "inStockGear": 77,
-      "participatesInComparisons": 61,
+      "inStockGear": 73,
+      "participatesInComparisons": 57,
       "uniqueComparisonsEnabled": 3,
       "bestPriceCount": 4
     },
@@ -434,7 +419,7 @@
       "totalGear": 192,
       "inStockGear": 101,
       "participatesInComparisons": 56,
-      "uniqueComparisonsEnabled": 12,
+      "uniqueComparisonsEnabled": 13,
       "bestPriceCount": 7
     },
     {
@@ -449,7 +434,7 @@
       "totalGear": 71,
       "inStockGear": 60,
       "participatesInComparisons": 50,
-      "uniqueComparisonsEnabled": 7,
+      "uniqueComparisonsEnabled": 8,
       "bestPriceCount": 4
     },
     {
@@ -523,8 +508,8 @@
       "merchantGroup": "racquetguys-ca",
       "totalGear": 36,
       "inStockGear": 32,
-      "participatesInComparisons": 26,
-      "uniqueComparisonsEnabled": 3,
+      "participatesInComparisons": 27,
+      "uniqueComparisonsEnabled": 4,
       "bestPriceCount": 3
     },
     {
@@ -569,8 +554,8 @@
       "totalGear": 37,
       "inStockGear": 34,
       "participatesInComparisons": 24,
-      "uniqueComparisonsEnabled": 7,
-      "bestPriceCount": 5
+      "uniqueComparisonsEnabled": 6,
+      "bestPriceCount": 4
     },
     {
       "storeId": "oxdog",
@@ -674,7 +659,7 @@
       "totalGear": 18,
       "inStockGear": 17,
       "participatesInComparisons": 11,
-      "uniqueComparisonsEnabled": 4,
+      "uniqueComparisonsEnabled": 10,
       "bestPriceCount": 9
     },
     {
@@ -780,6 +765,21 @@
       "inStockGear": 15,
       "participatesInComparisons": 1,
       "uniqueComparisonsEnabled": 1,
+      "bestPriceCount": 0
+    },
+    {
+      "storeId": "padelusa",
+      "name": "Padel USA",
+      "domain": "padelusa.com",
+      "country": "US",
+      "zone": "us",
+      "currency": "USD",
+      "type": "retailer",
+      "merchantGroup": "padelusa",
+      "totalGear": 0,
+      "inStockGear": 0,
+      "participatesInComparisons": 0,
+      "uniqueComparisonsEnabled": 0,
       "bestPriceCount": 0
     }
   ]
